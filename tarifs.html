@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarifs — ArnaudPro Docs & Vaudou Heritage Tours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --vert: #1A6B3A;
+  --jaune: #D4920C;
+  --rouge: #B83229;
+  --noir: #0E150B;
+  --gris: #5A574F;
+  --trait: #DDD8CD;
+  --fond: #F8F6F2;
+  --blanc: #FFFFFF;
+  --shadow: 0 4px 24px rgba(0,0,0,.1);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--fond);
+  color: var(--noir);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ══ NAV ══ */
+nav {
+  position: sticky; top: 0; z-index: 999;
+  background: rgba(255,255,255,.92);
+  border-bottom: 1px solid var(--trait);
+  backdrop-filter: blur(8px);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.nav-logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800; font-size: 18px; color: var(--noir);
+  text-decoration: none; display: flex; align-items: center; gap: 10px;
+}
+.nav-logo-mark {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--vert);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 800; font-size: 14px;
+}
+.nav-menu {
+  display: flex; gap: 28px; align-items: center;
+}
+.nav-menu a {
+  font-size: 13px; font-weight: 500; color: var(--gris);
+  text-decoration: none; transition: color .15s;
+}
+.nav-menu a:hover { color: var(--vert); }
+.nav-cta {
+  background: #25D366; color: white;
+  border: none; border-radius: 8px; padding: 8px 16px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+@media(max-width: 640px) {
+  .nav-menu { display: none; }
+}
+
+/* ══ HERO ══ */
+.hero {
+  padding: 60px 20px 40px;
+  background: linear-gradient(135deg, var(--fond) 0%, #F0EDE4 100%);
+  text-align: center;
+}
+.hero-inner { max-width: 900px; margin: 0 auto; }
+.hero-label {
+  display: inline-block;
+  background: rgba(26,107,58,.1); color: var(--vert);
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: 700; line-height: 1.15;
+  margin-bottom: 12px;
+}
+.hero-desc {
+  font-size: 15px; color: var(--gris); line-height: 1.8;
+}
+
+/* ══ SECTION ══ */
+section { padding: 60px 20px; border-bottom: 1px solid var(--trait); }
+.section-inner { max-width: 1000px; margin: 0 auto; }
+
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; font-weight: 700; margin-bottom: 8px;
+}
+.sec-desc { font-size: 14px; color: var(--gris); margin-bottom: 40px; }
+
+/* ══ PRICING CARDS ══ */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px; margin-bottom: 40px;
+}
+.pricing-card {
+  background: var(--blanc);
+  border: 1.5px solid var(--trait);
+  border-radius: 12px; overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: all .2s;
+}
+.pricing-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  border-color: var(--vert);
+}
+.pricing-card.featured {
+  border-color: var(--vert);
+  box-shadow: 0 0 0 2px rgba(26,107,58,.1);
+}
+
+.pricing-header {
+  padding: 18px 16px;
+  background: linear-gradient(135deg, rgba(26,107,58,.05), rgba(212,146,12,.05));
+  border-bottom: 1px solid var(--trait);
+}
+.pricing-icon { font-size: 28px; margin-bottom: 6px; }
+.pricing-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; font-weight: 700; color: var(--noir);
+}
+.pricing-sub { font-size: 11px; color: var(--gris); }
+
+.pricing-body { padding: 18px 16px; flex: 1; display: flex; flex-direction: column; }
+
+.pricing-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 700; color: var(--vert);
+  line-height: 1; margin-bottom: 4px;
+}
+.pricing-per { font-size: 11px; color: var(--gris); }
+
+.pricing-features { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.pricing-feat {
+  display: flex; gap: 8px; align-items: flex-start;
+  font-size: 12px; color: var(--gris); line-height: 1.5;
+}
+.pricing-feat::before { content: '✓'; color: var(--vert); font-weight: 700; flex-shrink: 0; }
+
+.pricing-cta {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--vert); color: white;
+  border: none; border-radius: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: opacity .15s;
+}
+.pricing-cta:hover { opacity: .88; }
+
+/* ══ FAQ ══ */
+.faq-item {
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.faq-q {
+  padding: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; color: var(--noir);
+}
+.faq-toggle { font-size: 18px; transition: transform .2s; }
+.faq-item.open .faq-toggle { transform: rotate(180deg); }
+.faq-a {
+  display: none; padding: 0 16px 16px;
+  border-top: 1px solid var(--trait);
+  font-size: 13px; color: var(--gris); line-height: 1.7;
+}
+.faq-item.open .faq-a { display: block; }
+
+/* ══ CTA ══ */
+.cta-block {
+  background: var(--vert); color: white;
+  padding: 48px 32px; border-radius: 12px;
+  text-align: center; margin: 40px 0;
+}
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 700; margin-bottom: 10px;
+}
+.cta-sub { font-size: 14px; opacity: .9; margin-bottom: 20px; }
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: white; color: var(--vert);
+  border: none; border-radius: 10px; padding: 12px 24px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 800; cursor: pointer;
+  text-decoration: none;
+}
+.cta-btn:hover { opacity: .88; }
+
+/* ══ FOOTER ══ */
+footer {
+  background: var(--noir); color: rgba(255,255,255,.5);
+  padding: 60px 20px 40px;
+}
+.footer-inner { max-width: 1000px; margin: 0 auto; }
+.footer-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 40px; margin-bottom: 40px;
+}
+.footer-col h3 {
+  color: white; font-size: 13px; font-weight: 700; margin-bottom: 12px;
+}
+.footer-col a {
+  display: block; font-size: 11px; color: rgba(255,255,255,.5);
+  text-decoration: none; margin-bottom: 8px;
+  transition: color .15s;
+}
+.footer-col a:hover { color: white; }
+.footer-divider {
+  height: 1px; background: rgba(255,255,255,.1);
+  margin: 32px 0;
+}
+.footer-bottom {
+  text-align: center; font-size: 11px;
+}
+.footer-bottom strong { color: var(--vert); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="site_arnaud_home.html">
+      <div class="nav-logo-mark">A</div>
+      Arnaud
+    </a>
+    <div class="nav-menu">
+      <a href="site_arnaud_home.html#docs">Services</a>
+      <a href="site_arnaud_home.html#tours">Projets</a>
+      <a href="blog.html">Blog</a>
+      <a href="tarifs.html" style="color: var(--vert);">Tarifs</a>
+      <a href="a-propos.html">À propos</a>
+      <a class="nav-cta" href="https://wa.me/2290163581457" target="_blank">💬 Contacter</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">💰 Tarifs transparents</div>
+    <h1>Nos tarifs pour vos besoins</h1>
+    <p class="hero-desc">Deux univers, une transparence. Consultez tous nos tarifs pour ArnaudPro Docs et Vaudou Heritage Tours.</p>
+  </div>
+</div>
+
+<!-- ARNAUDPRO DOCS TARIFS -->
+<section id="docs">
+  <div class="section-inner">
+    <h2 class="sec-title">ArnaudPro Docs</h2>
+    <p class="sec-desc">Services de production documentaire et design graphique. Tous les prix sont en FCFA.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <div class="pricing-icon">📝</div>
+          <div class="pricing-name">Documents administratifs</div>
+          <div class="pricing-sub">Rapports, PV, communiqués</div>
+        </div>
+        <div class="pricing-body">
+          <div class="pricing-price">2 000</div>
+          <div class="pricing-per">à partir de</div>
+          <div class="pricing-features">
+            <div class="pricing-feat">Rédaction professionnelle</div>
+            <div class="pricing-feat">Format A4 Word</div>
+            <div class="pricing-feat">Révisions illimitées</div>
+            <div class="pricing-feat">Délai : 2–4h</div>
+          </div>
+          <button class="pricing-cta" onclick="wa('Documents administratifs')">Commander</button>
+        </div>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <div class="pricing-icon">📋</div>
+          <div class="pricing-name">Lettres & Correspondances</div>
+          <div class="pricing-sub">Motivation, officielles</div>
+        </div>
+        <div class="pricing-body">
+          <div class="pricing-price">1 500</div>
+          <div class="pricing-per">à partir de</div>
+          <div class="pricing-features">
+            <div class="pricing-feat">Rédaction sur mesure</div>
+            <div class="pricing-feat">Ton & style adapté</div>
+            <div class="pricing-feat">Correction inclusive</div>
+            <div class="pricing-feat">Délai : 1–2h</div>
+          </div>
+          <button class="pricing-cta" onclick="wa('Lettres & Correspondances')">Commander</button>
+        </div>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <div class="pricing-icon">🎨</div>
+          <div class="pricing-name">Design graphique</div>
+          <div class="pricing-sub">Affiches, flyers, visuels</div>
+        </div>
+        <div class="pricing-body">
+          <div class="pricing-price">3 000</div>
+          <div class="pricing-per">à partir de</div>
+          <div class="pricing-features">
+            <div class="pricing-feat">Design personnalisé</div>
+            <div class="pricing-feat">Plusieurs concepts</div>
+            <div class="pricing-feat">Format numérique HD</div>
+            <div class="pricing-feat">Délai : 4–6h</div>
+          </div>
+          <button class="pricing-cta" onclick="wa('Design graphique')">Commander</button>
+        </div>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <div class="pricing-icon">📊</div>
+          <div class="pricing-name">Rapports scolaires</div>
+          <div class="pricing-sub">Bilans, palmarès</div>
+        </div>
+        <div class="pricing-body">
+          <div class="pricing-price">5 000</div>
+          <div class="pricing-per">à partir de</div>
+          <div class="pricing-features">
+            <div class="pricing-feat">Structure professionnelle</div>
+            <div class="pricing-feat">Tableaux & statistiques</div>
+            <div class="pricing-feat">Photos intégrées</div>
+            <div class="pricing-feat">Délai : 6–12h</div>
+          </div>
+          <button class="pricing-cta" onclick="wa('Rapports scolaires')">Commander</button>
+        </div>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <div class="pricing-icon">🏢</div>
+          <div class="pricing-name">Dossiers ONG/PME</div>
+          <div class="pricing-sub">Statuts, business plan</div>
+        </div>
+        <div class="pricing-body">
+          <div class="pricing-price">8 000</div>
+          <div class="pricing-per">à partir de</div>
+          <div class="pricing-features">
+            <div class="pricing-feat">Documents légaux</div>
+            <div class="pricing-feat">Business model canvas</div>
+            <div class="pricing-feat">Dossier complet</div>
+            <div class="pricing-feat">Délai : 12–24h</div>
+          </div>
+          <button class="pricing-cta" onclick="wa('Dossiers ONG/PME')">Commander</button>
+        </div>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-header">
+          <div class="pricing-icon">⚡</div>
+          <div class="pricing-name">Service express IA</div>
+          <div class="pricing-sub">Livraison urgente</div>
+        </div>
+        <div class="pricing-body">
+          <div class="pricing-price">+50%</div>
+          <div class="pricing-per">majoration urgence</div>
+          <div class="pricing-features">
+            <div class="pricing-feat">Livraison en 24h max</div>
+            <div class="pricing-feat">Tous les formats</div>
+            <div class="pricing-feat">Priorité absolue</div>
+            <div class="pricing-feat">Support direct WhatsApp</div>
+          </div>
+          <button class="pricing-cta" onclick="wa('Service express IA')">Commander</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VAUDOU HERITAGE TOURS -->
+<section id="tours">
+  <div class="section-inner">
+    <h2 class="sec-title">Vaudou Heritage Tours</h2>
+    <p class="sec-desc">Packages de tourisme culturel premium pour la diaspora africaine. Prix par personne en FCFA.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <div class="pricing-icon">🌊</div>
+          <div class="pricing-name">Découverte Ouidah</div>
+          <div class="pricing-sub">1 journée complète</div>
+        </div>
+        <div class="pricing-body">
+          <div class="pricing-price">45 000</div>
+          <div class="pricing-per">par personne</div>
+          <div class="pricing-features">
+            <div class="pricing-feat">Guide bilingue FR/EN</div>
+            <div class="pricing-feat">Route de l'Esclave</div>
+            <div class="pricing-feat">Déjeuner traditionnel</div>
+            <div class="pricing-feat">Temples vodoun</div>
+          </div>
+          <button class="pricing-cta" onclick="wa('Package Découverte Ouidah')">Réserver</button>
+        </div>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <div class="pricing-icon">🥁</div>
+          <div class="pricing-name">Immersion Vodoun</div>
+          <div class="pricing-sub">3 jours / 2 nuits</div>
+        </div>
+        <div class="pricing-body">
+          <div class="pricing-price">120 000</div>
+          <div class="pricing-per">par personne</div>
+          <div class="pricing-features">
+            <div class="pricing-feat">Hébergement gîte</div>
+            <div class="pricing-feat">Cérémonies culturelles</div>
+            <div class="pricing-feat">Cours cuisine fon</div>
+            <div class="pricing-feat">Visite Abomey royale</div>
+          </div>
+          <button class="pricing-cta" onclick="wa('Package Immersion Vodoun')">Réserver</button>
+        </div>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-header">
+          <div class="pricing-icon">👑</div>
+          <div class="pricing-name">Royale Dahomey</div>
+          <div class="pricing-sub">5 jours / 4 nuits</div>
+        </div>
+        <div class="pricing-body">
+          <div class="pricing-price">250 000</div>
+          <div class="pricing-per">par personne</div>
+          <div class="pricing-features">
+            <div class="pricing-feat">Audience famille royale</div>
+            <div class="pricing-feat">Cérémonie vodoun privée</div>
+            <div class="pricing-feat">Hôtel premium</div>
+            <div class="pricing-feat">Tracé généalogique</div>
+          </div>
+          <button class="pricing-cta" onclick="wa('Package Royale Dahomey')">Réserver</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-block">
+      <h3 class="cta-title">Groupes & Séminaires</h3>
+      <p class="cta-sub">Tarifs dégressifs à partir de 10 personnes. Packages sur mesure pour universités et organisations.</p>
+      <button class="cta-btn" onclick="wa('Demande groupe/séminaire')">
+        <span>💬</span> Contacter pour devis groupe
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="section-inner">
+    <h2 class="sec-title">Questions fréquentes</h2>
+    <p class="sec-desc">Réponses aux questions les plus posées sur les tarifs et services.</p>
+
+    <div style="margin-top: 30px;">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">
+          <span>Puis-je payer par Mobile Money ?</span>
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-a">
+          Oui ! Tous les paiements se font via Mobile Money (Orange Money, MTN Money, Moov Money). Vous recevez les coordonnées de paiement après validation de votre demande sur WhatsApp.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">
+          <span>Quels sont les délais de livraison ?</span>
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-a">
+          Pour ArnaudPro Docs : 1–24h selon le service (express = moins de 24h). Pour Vaudou Heritage Tours : réservation 2 semaines à l'avance recommandée, mais possible sous 10 jours pour certains packages.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">
+          <span>Y a-t-il des réductions groupe ?</span>
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-a">
+          Oui ! Pour ArnaudPro Docs : -10% à partir de 5 documents commandés. Pour Vaudou Heritage Tours : tarifs dégressifs à partir de 10 personnes. Contactez-moi pour un devis personnalisé.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">
+          <span>Puis-je modifier mon document après livraison ?</span>
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-a">
+          Oui. Révisions illimitées pendant 1 semaine après la livraison. Au-delà, des frais minimes s'appliquent. Pour les tours, modifications jusqu'à 7 jours avant la date de réservation.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">
+          <span>Quels sont les modes de paiement acceptés ?</span>
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-a">
+          Mobile Money (Orange Money, MTN Money, Moov Money) directement depuis WhatsApp. Paiement avant la réservation/production, remboursement possible sous 7 jours sans justification.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">
+          <span>Acceptez-vous les clients internationaux pour les tours ?</span>
+          <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-a">
+          Absolument ! Les tarifs affichés s'adaptent aux clients diaspora. Paiement par transfert bancaire international possible. Support anglophone inclus.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section style="background: var(--vert); padding: 60px 20px;">
+  <div class="section-inner" style="text-align: center; color: white;">
+    <h2 class="sec-title" style="color: white;">Prêt à démarrer ?</h2>
+    <p class="sec-desc" style="color: rgba(255,255,255,.8); margin-bottom: 24px;">Contactez-moi directement sur WhatsApp pour un devis personnalisé ou une réservation.</p>
+    <a class="cta-btn" href="https://wa.me/2290163581457" target="_blank">
+      <span>💬</span> Discutons sur WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>ArnaudPro Docs</h3>
+        <a href="site_arnaud_home.html#docs">Services</a>
+        <a href="portfolio_arnaud.html">Portfolio</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="https://wa.me/2290163581457">Commander</a>
+      </div>
+      <div class="footer-col">
+        <h3>Vaudou Heritage Tours</h3>
+        <a href="site_arnaud_home.html#tours">À propos</a>
+        <a href="tarifs.html#tours">Packages</a>
+        <a href="blog.html">Actualités</a>
+        <a href="https://wa.me/2290163581457">Réserver</a>
+      </div>
+      <div class="footer-col">
+        <h3>Navigation</h3>
+        <a href="site_arnaud_home.html">Accueil</a>
+        <a href="blog.html">Blog</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="tarifs.html">Tarifs</a>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <a href="https://wa.me/2290163581457">WhatsApp +229 01 63 58 14 57</a>
+        <a href="#">Email · Bientôt</a>
+        <a href="#">Ouidah, Bénin</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p><strong>Arnaud AGBOYIHO</strong> © 2026 · ArnaudPro Docs & Vaudou Heritage Tours</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function wa(service) {
+  const msg = `Bonjour Arnaud, je suis intéressé par : ${service}. Peux-tu me proposer un devis ?`;
+  window.open(`https://wa.me/2290163581457?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function toggleFAQ(el) {
+  el.parentElement.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

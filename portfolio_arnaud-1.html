@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arnaud AGBOYIHO — ArnaudPro Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+/* ══════════════════════════════
+   TOKENS
+══════════════════════════════ */
+:root {
+  --g: #1A6B3A;       /* vert Bénin */
+  --g-light: #E8F5EE;
+  --g-mid: #2E8A52;
+  --y: #D4920C;       /* jaune Bénin */
+  --y-light: #FEF5E0;
+  --r: #B83229;       /* rouge Bénin */
+  --r-light: #FDECEA;
+  --ink: #0E150B;
+  --body: #2E3828;
+  --muted: #647060;
+  --rule: #DDE8D8;
+  --bg: #F7FAF7;
+  --white: #FFFFFF;
+  --radius: 12px;
+  --shadow: 0 2px 16px rgba(26,107,58,.10);
+  --shadow-hover: 0 8px 32px rgba(26,107,58,.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══ TRICOLOR MOTIF — signature visuelle ══ */
+/* Bande tricolore réutilisée partout comme signature de marque */
+.tricolor {
+  display: flex; height: 4px; width: 100%;
+}
+.tc-v { flex: 1; background: var(--g); }
+.tc-j { flex: 1; background: var(--y); }
+.tc-r { flex: 1; background: var(--r); }
+
+.tricolor-sm { height: 3px; border-radius: 2px; }
+
+/* version verticale pour les cartes */
+.tribar {
+  width: 4px; border-radius: 2px;
+  background: linear-gradient(to bottom, var(--g) 33%, var(--y) 33% 66%, var(--r) 66%);
+  flex-shrink: 0;
+}
+
+/* ══ NAV ══ */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 900px; margin: 0 auto;
+  padding: 14px 20px;
+  gap: 12px;
+}
+.nav-brand {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800; font-size: 16px;
+  color: var(--ink); text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: var(--g);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; color: white; font-weight: 800;
+  position: relative; overflow: hidden;
+}
+.nav-logo::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--g) 33%, var(--y) 33% 66%, var(--r) 66%);
+}
+.nav-links { display: flex; gap: 4px; }
+.nav-links a {
+  font-size: 12px; font-weight: 500; padding: 6px 10px; border-radius: 6px;
+  color: var(--muted); text-decoration: none; white-space: nowrap;
+  transition: all .15s;
+}
+.nav-links a:hover { background: var(--g-light); color: var(--g); }
+.nav-wa {
+  background: #25D366; color: white;
+  border: none; border-radius: 8px;
+  padding: 8px 14px; font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; text-decoration: none;
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: opacity .15s;
+  flex-shrink: 0;
+}
+.nav-wa:hover { opacity: .88; }
+
+@media(max-width: 540px) {
+  .nav-links { display: none; }
+}
+
+/* ══ HERO ══ */
+.hero {
+  background: var(--white);
+  padding: 56px 20px 60px;
+  border-bottom: 1px solid var(--rule);
+  position: relative; overflow: hidden;
+}
+/* Cercles décoratifs en fond */
+.hero::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 340px; height: 340px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,107,58,.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -60px; left: -60px;
+  width: 240px; height: 240px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,146,12,.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 900px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 32px; align-items: center;
+  position: relative; z-index: 1;
+}
+@media(max-width:600px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-avatar-wrap { display: none; }
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--g-light); color: var(--g);
+  padding: 5px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.hero-eyebrow::before { content: '●'; font-size: 8px; }
+
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(30px, 6vw, 52px);
+  font-weight: 800; line-height: 1.08;
+  color: var(--ink); letter-spacing: -.5px;
+}
+.hero h1 .accent { color: var(--g); }
+.hero h1 .brand {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--g), var(--g-mid));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-tagline {
+  margin-top: 14px; font-size: 15px; font-weight: 300;
+  color: var(--muted); max-width: 480px; line-height: 1.7;
+}
+.hero-tagline strong { color: var(--body); font-weight: 600; }
+
+.hero-chips {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px;
+}
+.chip {
+  font-size: 12px; font-weight: 500;
+  padding: 5px 12px; border-radius: 20px;
+  border: 1px solid var(--rule); color: var(--muted);
+  background: var(--white);
+}
+.chip.g { border-color: rgba(26,107,58,.3); color: var(--g); background: var(--g-light); }
+.chip.y { border-color: rgba(212,146,12,.3); color: var(--y); background: var(--y-light); }
+.chip.r { border-color: rgba(184,50,41,.3); color: var(--r); background: var(--r-light); }
+
+.hero-ctas { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #25D366; color: white;
+  border: none; border-radius: 10px;
+  padding: 13px 22px; font-size: 14px; font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer; text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+  box-shadow: 0 4px 16px rgba(37,211,102,.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.35); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); color: var(--g);
+  border: 2px solid var(--g); border-radius: 10px;
+  padding: 11px 20px; font-size: 14px; font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer; text-decoration: none;
+  transition: all .15s;
+}
+.btn-secondary:hover { background: var(--g); color: white; }
+
+/* Avatar */
+.hero-avatar {
+  width: 160px; height: 160px; border-radius: 20px;
+  background: linear-gradient(135deg, var(--g-light), var(--g-light));
+  border: 3px solid var(--rule);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; position: relative; overflow: hidden;
+}
+.hero-avatar::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--g) 33%, var(--y) 33% 66%, var(--r) 66%);
+}
+.avatar-initials {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 42px; font-weight: 800; color: var(--g); line-height: 1;
+}
+.avatar-sub { font-size: 10px; color: var(--muted); font-weight: 500; }
+
+/* ══ SECTION WRAPPER ══ */
+.section {
+  padding: 60px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.section:nth-child(even) { background: var(--white); }
+
+.section-inner { max-width: 900px; margin: 0 auto; }
+
+.sec-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--g);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px;
+}
+.sec-eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--g); }
+
+.sec-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 800; line-height: 1.15;
+  color: var(--ink); margin-bottom: 6px;
+  letter-spacing: -.3px;
+}
+.sec-subtitle {
+  font-size: 14px; color: var(--muted); margin-bottom: 36px;
+  max-width: 520px;
+}
+
+/* ══ SERVICES ══ */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.svc-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: box-shadow .2s, transform .2s;
+  position: relative; overflow: hidden;
+}
+.section:nth-child(even) .svc-card { background: var(--bg); }
+.svc-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+.svc-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--g) 33%, var(--y) 33% 66%, var(--r) 66%);
+  opacity: 0; transition: opacity .2s;
+}
+.svc-card:hover::before { opacity: 1; }
+
+.svc-icon {
+  width: 48px; height: 48px; border-radius: 10px;
+  background: var(--g-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.svc-icon.y { background: var(--y-light); }
+.svc-icon.r { background: var(--r-light); }
+
+.svc-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px; font-weight: 700; color: var(--ink);
+}
+.svc-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.svc-examples {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px;
+}
+.svc-ex {
+  font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 20px;
+  background: var(--g-light); color: var(--g);
+}
+.svc-ex.y { background: var(--y-light); color: #7D5A00; }
+.svc-ex.r { background: var(--r-light); color: var(--r); }
+
+.svc-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; font-weight: 600; color: var(--g);
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+/* ══ PROFIL ══ */
+.profil-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+@media(max-width:600px) { .profil-grid { grid-template-columns: 1fr; } }
+
+.profil-text p { font-size: 14px; line-height: 1.8; color: var(--body); }
+.profil-text p + p { margin-top: 12px; }
+.profil-text strong { color: var(--g); font-weight: 600; }
+
+.profil-stats {
+  display: flex; flex-direction: column; gap: 12px;
+}
+.stat-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.section:nth-child(even) .stat-row { background: var(--white); }
+.stat-icon { font-size: 20px; flex-shrink: 0; }
+.stat-info { flex: 1; }
+.stat-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1;
+}
+.stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ══ COMPÉTENCES ══ */
+.skills-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.skill-group {
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  overflow: hidden; background: var(--white);
+}
+.section:nth-child(even) .skill-group { background: var(--bg); }
+.skill-group-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px;
+  background: var(--g); color: white;
+}
+.skill-group-head.y { background: var(--y); color: var(--ink); }
+.skill-group-head.r { background: var(--r); }
+.skill-group-icon { font-size: 16px; }
+.skill-group-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 700;
+}
+.skill-items { padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.skill-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--body);
+}
+.skill-item::before { content: '✓'; color: var(--g); font-weight: 700; font-size: 12px; flex-shrink: 0; }
+
+.formations { margin-top: 28px; }
+.formation-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.formation-item:last-child { border-bottom: none; }
+.formation-dot {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--g-light); border: 2px solid var(--g);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0; margin-top: 2px;
+}
+.formation-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 600; color: var(--g);
+  text-transform: uppercase; letter-spacing: .08em; margin-bottom: 3px;
+}
+.formation-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; font-weight: 700; color: var(--ink);
+}
+.formation-lieu { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* ══ EXPÉRIENCES ══ */
+.exp-timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+.exp-timeline::before {
+  content: '';
+  position: absolute; left: 19px; top: 24px; bottom: 24px; width: 2px;
+  background: linear-gradient(to bottom, var(--g), rgba(26,107,58,.1));
+}
+.exp-item {
+  display: flex; gap: 20px; padding-bottom: 32px;
+}
+.exp-item:last-child { padding-bottom: 0; }
+.exp-dot {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 2px solid var(--g); background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0; z-index: 1;
+}
+.section:nth-child(even) .exp-dot { background: var(--bg); }
+.exp-body {
+  flex: 1;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.section:nth-child(even) .exp-body { background: var(--bg); }
+.exp-head {
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid var(--rule);
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.exp-tribar { width: 3px; border-radius: 2px; align-self: stretch; flex-shrink: 0;
+  background: linear-gradient(to bottom, var(--g) 33%, var(--y) 33% 66%, var(--r) 66%); }
+.exp-role {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; font-weight: 700; color: var(--ink);
+}
+.exp-org { font-size: 13px; color: var(--g); font-weight: 600; margin-top: 2px; }
+.exp-period {
+  margin-left: auto; flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--muted);
+  background: var(--g-light); color: var(--g);
+  padding: 4px 10px; border-radius: 20px; font-weight: 600;
+}
+.exp-tasks { padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; }
+.exp-task {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--body); line-height: 1.55;
+}
+.exp-task::before { content: '→'; color: var(--y); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+/* ══ PROJETS ══ */
+.projets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 16px; }
+.projet-card {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius); overflow: hidden;
+  background: var(--white);
+  transition: box-shadow .2s, transform .2s;
+}
+.section:nth-child(even) .projet-card { background: var(--bg); }
+.projet-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+.projet-banner {
+  height: 6px;
+  background: linear-gradient(90deg, var(--g) 33%, var(--y) 33% 66%, var(--r) 66%);
+}
+.projet-body { padding: 20px; }
+.projet-cat {
+  font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--g); margin-bottom: 8px;
+}
+.projet-nom {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.2;
+  margin-bottom: 8px;
+}
+.projet-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.projet-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.projet-tag {
+  font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 20px;
+  background: var(--g-light); color: var(--g);
+}
+.projet-tag.y { background: var(--y-light); color: #7D5A00; }
+.projet-tag.r { background: var(--r-light); color: var(--r); }
+
+/* ══ CTA FINAL ══ */
+.cta-section {
+  background: var(--g);
+  padding: 56px 20px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 24px,
+    rgba(255,255,255,.03) 24px, rgba(255,255,255,.03) 25px
+  );
+  pointer-events: none;
+}
+.cta-inner { max-width: 560px; margin: 0 auto; position: relative; z-index: 1; }
+.cta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(255,255,255,.6); margin-bottom: 14px;
+}
+.cta-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(24px,5vw,40px); font-weight: 800; line-height: 1.15;
+  color: white; margin-bottom: 14px; letter-spacing: -.3px;
+}
+.cta-title em { font-style: italic; color: var(--y-light); }
+.cta-sub { font-size: 14px; color: rgba(255,255,255,.7); margin-bottom: 28px; }
+.btn-wa-large {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: white; color: var(--g);
+  border: none; border-radius: 12px;
+  padding: 16px 28px; font-size: 16px; font-weight: 800;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer; text-decoration: none;
+  box-shadow: 0 4px 24px rgba(0,0,0,.2);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-wa-large:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,.25); }
+.wa-icon { font-size: 20px; }
+
+/* ══ FORMULAIRE DEVIS ══ */
+.devis-section {
+  background: var(--white);
+  padding: 60px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.devis-inner { max-width: 680px; margin: 0 auto; }
+
+.devis-form {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 32px;
+}
+.devis-form-header {
+  background: var(--g);
+  padding: 20px 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.devis-form-header-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(255,255,255,.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.devis-form-header-text h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px; font-weight: 700; color: white;
+}
+.devis-form-header-text p {
+  font-size: 11px; color: rgba(255,255,255,.7); margin-top: 2px;
+}
+
+.devis-form-body { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+
+.field-group { display: flex; flex-direction: column; gap: 6px; }
+.field-group.row-2 {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+@media(max-width:500px){ .field-group.row-2 { grid-template-columns: 1fr; } }
+
+label {
+  font-size: 12px; font-weight: 600; color: var(--body);
+  display: flex; align-items: center; gap: 6px;
+}
+label .req { color: var(--r); }
+
+input[type="text"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--rule);
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px; color: var(--ink);
+  background: var(--white);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  appearance: none; -webkit-appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--g);
+  box-shadow: 0 0 0 3px rgba(26,107,58,.12);
+}
+input::placeholder, textarea::placeholder { color: #B0AEA8; }
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231A6B3A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px; cursor: pointer;
+}
+
+textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+
+.budget-pills {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px;
+}
+.budget-pill {
+  padding: 7px 14px; border-radius: 20px;
+  border: 1.5px solid var(--rule);
+  font-size: 12px; font-weight: 600;
+  color: var(--muted); background: var(--white);
+  cursor: pointer; transition: all .15s;
+  font-family: 'Inter', sans-serif;
+}
+.budget-pill:hover, .budget-pill.selected {
+  border-color: var(--g); color: var(--g); background: var(--g-light);
+}
+
+.urgence-toggle {
+  display: flex; gap: 0;
+  border: 1.5px solid var(--rule); border-radius: 8px; overflow: hidden;
+}
+.urgence-btn {
+  flex: 1; padding: 10px; text-align: center;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  border: none; background: var(--white); color: var(--muted);
+  transition: all .15s; font-family: 'Inter', sans-serif;
+}
+.urgence-btn:not(:last-child) { border-right: 1.5px solid var(--rule); }
+.urgence-btn:hover { background: var(--g-light); color: var(--g); }
+.urgence-btn.selected { background: var(--g); color: white; }
+
+.devis-submit {
+  width: 100%; padding: 15px;
+  background: #25D366; color: white;
+  border: none; border-radius: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; font-weight: 800;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: transform .15s, box-shadow .15s;
+  box-shadow: 0 4px 16px rgba(37,211,102,.3);
+  margin-top: 4px;
+}
+.devis-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.38); }
+.devis-submit:active { transform: translateY(0); }
+
+.devis-note {
+  text-align: center; font-size: 11px; color: var(--muted); margin-top: 12px;
+  line-height: 1.6;
+}
+
+/* Message succès */
+.devis-success {
+  display: none;
+  text-align: center; padding: 40px 24px;
+  flex-direction: column; align-items: center; gap: 12px;
+}
+.devis-success.show { display: flex; }
+.success-icon { font-size: 48px; }
+.success-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px; font-weight: 800; color: var(--g);
+}
+.success-sub { font-size: 13px; color: var(--muted); max-width: 300px; }
+
+/* ══ FOOTER ══ */
+footer {
+  padding: 0;
+}
+.footer-tricolor { display: flex; }
+.ft { flex: 1; height: 5px; }
+.ft.v { background: var(--g); }
+.ft.j { background: var(--y); }
+.ft.r { background: var(--r); }
+.footer-body {
+  background: var(--ink); color: rgba(255,255,255,.5);
+  text-align: center; padding: 24px 20px;
+  font-size: 12px;
+}
+.footer-body strong { color: white; }
+
+/* ══ ANIMATIONS ══ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-content > * { animation: fadeUp .5s ease both; }
+.hero-content > *:nth-child(1) { animation-delay: .05s; }
+.hero-content > *:nth-child(2) { animation-delay: .1s; }
+.hero-content > *:nth-child(3) { animation-delay: .15s; }
+.hero-content > *:nth-child(4) { animation-delay: .2s; }
+.hero-content > *:nth-child(5) { animation-delay: .25s; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#">
+      <div class="nav-logo">A</div>
+      ArnaudPro Docs
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#profil">Profil</a>
+      <a href="#competences">Compétences</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#projets">Projets</a>
+      <a href="#devis">Devis</a>
+    </div>
+    <a class="nav-wa" href="https://wa.me/2290163581457" target="_blank">
+      <span>📱</span> WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="tricolor"></div>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Disponible · Ouidah, Bénin</div>
+      <h1>
+        <span class="brand">Arnaud</span><br>
+        <span class="accent">AGBOYIHO</span>
+      </h1>
+      <p class="hero-tagline">
+        Expert en <strong>production de documents professionnels assistée par IA</strong> et en <strong>design graphique</strong> pour PME, ONG, écoles et institutions au Bénin.
+      </p>
+      <div class="hero-chips">
+        <span class="chip g">📄 Documents Pro</span>
+        <span class="chip y">🎨 Design Graphique</span>
+        <span class="chip r">🤖 IA Appliquée</span>
+        <span class="chip">📊 Rapports & Bilans</span>
+        <span class="chip">📋 Procès-verbaux</span>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="https://wa.me/2290163581457" target="_blank">
+          <span>💬</span> Me contacter sur WhatsApp
+        </a>
+        <a class="btn-secondary" href="#services">Voir mes services</a>
+      </div>
+    </div>
+    <div class="hero-avatar-wrap">
+      <div class="hero-avatar">
+        <div class="avatar-initials">AA</div>
+        <div class="avatar-sub">Ouidah · Bénin</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="section" id="services">
+  <div class="section-inner">
+    <div class="sec-eyebrow">Mes services</div>
+    <h2 class="sec-title">Ce que je fais pour vous</h2>
+    <p class="sec-subtitle">Des livrables professionnels, rapides et soignés, produits avec les meilleurs outils IA — livrés directement sur WhatsApp.</p>
+
+    <div class="services-grid">
+
+      <div class="svc-card">
+        <div class="svc-icon">📄</div>
+        <div>
+          <div class="svc-name">Documents administratifs</div>
+          <div class="svc-desc">Rédaction et mise en forme de tous vos documents officiels avec rigueur et style professionnel.</div>
+        </div>
+        <div class="svc-examples">
+          <span class="svc-ex">Rapports d'activité</span>
+          <span class="svc-ex">Procès-verbaux</span>
+          <span class="svc-ex">Communiqués</span>
+          <span class="svc-ex">Comptes-rendus</span>
+        </div>
+        <div class="svc-price">À partir de 2 000 FCFA</div>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon y">📝</div>
+        <div>
+          <div class="svc-name">Lettres & Correspondances</div>
+          <div class="svc-desc">Lettres de motivation, lettres officielles, correspondances institutionnelles rédigées avec précision.</div>
+        </div>
+        <div class="svc-examples">
+          <span class="svc-ex y">Lettres de motivation</span>
+          <span class="svc-ex y">Demandes officielles</span>
+          <span class="svc-ex y">Mises en demeure</span>
+        </div>
+        <div class="svc-price">À partir de 1 500 FCFA</div>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon r">🎨</div>
+        <div>
+          <div class="svc-name">Design graphique</div>
+          <div class="svc-desc">Affiches, flyers, banderoles et visuels percutants pour vos événements, campagnes et communications.</div>
+        </div>
+        <div class="svc-examples">
+          <span class="svc-ex r">Affiches</span>
+          <span class="svc-ex r">Flyers</span>
+          <span class="svc-ex r">Banderoles</span>
+          <span class="svc-ex r">Invitations</span>
+        </div>
+        <div class="svc-price">À partir de 3 000 FCFA</div>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon">📊</div>
+        <div>
+          <div class="svc-name">Rapports scolaires & bilans</div>
+          <div class="svc-desc">Bilans pédagogiques, rapports de fin d'année, tableaux de bord de suivi pour écoles et institutions.</div>
+        </div>
+        <div class="svc-examples">
+          <span class="svc-ex">Bilans annuels</span>
+          <span class="svc-ex">Tableaux de notes</span>
+          <span class="svc-ex">Palmarès</span>
+        </div>
+        <div class="svc-price">À partir de 5 000 FCFA</div>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon y">🏢</div>
+        <div>
+          <div class="svc-name">Dossiers d'entreprise & ONG</div>
+          <div class="svc-desc">Statuts, règlements intérieurs, plans d'affaires, projets de demande de financement pour structures formelles.</div>
+        </div>
+        <div class="svc-examples">
+          <span class="svc-ex y">Statuts associatifs</span>
+          <span class="svc-ex y">Business plans</span>
+          <span class="svc-ex y">Dossiers de financement</span>
+        </div>
+        <div class="svc-price">À partir de 8 000 FCFA</div>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon r">⚡</div>
+        <div>
+          <div class="svc-name">Service express IA</div>
+          <div class="svc-desc">Besoin urgent ? Vos documents en moins de 24h grâce à l'intelligence artificielle appliquée à votre contexte.</div>
+        </div>
+        <div class="svc-examples">
+          <span class="svc-ex r">Livraison 24h</span>
+          <span class="svc-ex r">Tous formats</span>
+          <span class="svc-ex r">WhatsApp direct</span>
+        </div>
+        <div class="svc-price">Majoration express +50%</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PROFIL -->
+<div class="section" id="profil">
+  <div class="section-inner">
+    <div class="sec-eyebrow">Qui suis-je</div>
+    <h2 class="sec-title">Un profil au service<br>de votre réussite</h2>
+
+    <div class="profil-grid">
+      <div class="profil-text">
+        <p>Je suis <strong>Arnaud AGBOYIHO</strong>, géographe de formation, spécialisé en aménagement du territoire et passionné par la <strong>valorisation des organisations</strong> à travers des documents professionnels de qualité.</p>
+        <p>Basé à <strong>Ouidah (arrondissement de SAVI)</strong>, je mets l'intelligence artificielle au service des structures locales — PME, ONG, écoles, associations — qui méritent des livrables dignes de leur ambition.</p>
+        <p>Avec <strong>ArnaudPro Docs</strong>, vous bénéficiez de la puissance des meilleurs outils IA, filtrés par mon expertise documentaire et mon sens du détail. Résultat : des documents <strong>rapides, précis et impactants</strong>.</p>
+      </div>
+      <div class="profil-stats">
+        <div class="stat-row">
+          <div class="stat-icon">🎓</div>
+          <div class="stat-info">
+            <div class="stat-val">Licence Pro</div>
+            <div class="stat-lbl">Géographie & Aménagement du Territoire · UAC 2024</div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-icon">🏢</div>
+          <div class="stat-info">
+            <div class="stat-val">2+ ans</div>
+            <div class="stat-lbl">Expérience en gestion administrative et documentaire</div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-icon">🤖</div>
+          <div class="stat-info">
+            <div class="stat-val">IA Appliquée</div>
+            <div class="stat-lbl">Formation Computing Skills for Business · 2025</div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-icon">🌍</div>
+          <div class="stat-info">
+            <div class="stat-val">Ouidah</div>
+            <div class="stat-lbl">Basé localement · Livraison nationale via WhatsApp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPÉTENCES -->
+<div class="section" id="competences">
+  <div class="section-inner">
+    <div class="sec-eyebrow">Compétences & Formations</div>
+    <h2 class="sec-title">Mon bagage technique</h2>
+    <p class="sec-subtitle">Des compétences transversales, renforcées par des certifications récentes en outils numériques et IA.</p>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-head">
+          <span class="skill-group-icon">📝</span>
+          <span class="skill-group-name">Rédaction & Documentation</span>
+        </div>
+        <div class="skill-items">
+          <div class="skill-item">Rédaction administrative formelle</div>
+          <div class="skill-item">Procès-verbaux & comptes-rendus</div>
+          <div class="skill-item">Rapports institutionnels</div>
+          <div class="skill-item">Correspondances officielles</div>
+          <div class="skill-item">Lettres de motivation</div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-head y">
+          <span class="skill-group-icon">💻</span>
+          <span class="skill-group-name">Outils numériques</span>
+        </div>
+        <div class="skill-items">
+          <div class="skill-item">Microsoft Word & Office Suite</div>
+          <div class="skill-item">Outils IA (Claude, ChatGPT)</div>
+          <div class="skill-item">Design (Canva, outils graphiques)</div>
+          <div class="skill-item">Excel & tableurs</div>
+          <div class="skill-item">WhatsApp Business</div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-head r">
+          <span class="skill-group-icon">🏛️</span>
+          <span class="skill-group-name">Gestion & Administration</span>
+        </div>
+        <div class="skill-items">
+          <div class="skill-item">Secrétariat comptable</div>
+          <div class="skill-item">Gestion associative (ONG)</div>
+          <div class="skill-item">Suivi financier & budgétaire</div>
+          <div class="skill-item">Organisation d'événements</div>
+          <div class="skill-item">Mobilisation communautaire</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formations -->
+    <div class="formations">
+      <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:18px; color:var(--ink); margin-bottom:4px;">Formations obtenues</h3>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:8px;">Parcours académique et certifications professionnelles</p>
+
+      <div class="formation-item">
+        <div class="formation-dot">🎓</div>
+        <div>
+          <div class="formation-year">2024</div>
+          <div class="formation-title">Licence Professionnelle — Géographie & Aménagement du Territoire</div>
+          <div class="formation-lieu">Université d'Abomey-Calavi (UAC) · Bénin</div>
+        </div>
+      </div>
+
+      <div class="formation-item">
+        <div class="formation-dot">💼</div>
+        <div>
+          <div class="formation-year">2025</div>
+          <div class="formation-title">Certification en Entrepreneuriat</div>
+          <div class="formation-lieu">Formation professionnelle certifiante · Bénin</div>
+        </div>
+      </div>
+
+      <div class="formation-item">
+        <div class="formation-dot">🤖</div>
+        <div>
+          <div class="formation-year">2025</div>
+          <div class="formation-title">Computing Skills for Business</div>
+          <div class="formation-lieu">Formation en outils numériques & IA appliquée · Bénin</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EXPÉRIENCES -->
+<div class="section" id="experiences">
+  <div class="section-inner">
+    <div class="sec-eyebrow">Expériences professionnelles</div>
+    <h2 class="sec-title">Mon parcours sur le terrain</h2>
+    <p class="sec-subtitle">Des rôles concrets dans l'éducation, la société civile et l'entrepreneuriat.</p>
+
+    <div class="exp-timeline">
+
+      <div class="exp-item">
+        <div class="exp-dot">📚</div>
+        <div class="exp-body">
+          <div class="exp-head">
+            <div class="exp-tribar"></div>
+            <div>
+              <div class="exp-role">Secrétaire Comptable</div>
+              <div class="exp-org">École Primaire Privée La Persévérance · Ouidah</div>
+            </div>
+            <div class="exp-period">En poste</div>
+          </div>
+          <div class="exp-tasks">
+            <div class="exp-task">Gestion administrative et comptable quotidienne de l'établissement</div>
+            <div class="exp-task">Production des rapports pédagogiques, bilans de fin d'année et palmarès</div>
+            <div class="exp-task">Rédaction des correspondances avec les autorités scolaires (DDEMP, DEC, MEMP)</div>
+            <div class="exp-task">Coordination avec la direction et les enseignants pour le suivi des élèves</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot">🌿</div>
+        <div class="exp-body">
+          <div class="exp-head">
+            <div class="exp-tribar"></div>
+            <div>
+              <div class="exp-role">Secrétaire Général</div>
+              <div class="exp-org">ONG ALAFIA GBÈNIFA DÒ GBELIDJI · Ouidah</div>
+            </div>
+            <div class="exp-period">En poste</div>
+          </div>
+          <div class="exp-tasks">
+            <div class="exp-task">Organisation des réunions du bureau et rédaction des procès-verbaux officiels</div>
+            <div class="exp-task">Élaboration des communiqués, notes et documents institutionnels de l'ONG</div>
+            <div class="exp-task">Coordination des initiatives communautaires (soutien aux candidats aux examens, etc.)</div>
+            <div class="exp-task">Gestion des relations avec les partenaires, autorités locales et bénéficiaires</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot">🚀</div>
+        <div class="exp-body">
+          <div class="exp-head">
+            <div class="exp-tribar"></div>
+            <div>
+              <div class="exp-role">Fondateur & Expert IA</div>
+              <div class="exp-org">ArnaudPro Docs · Ouidah (auto-entrepreneur)</div>
+            </div>
+            <div class="exp-period">2025 – Présent</div>
+          </div>
+          <div class="exp-tasks">
+            <div class="exp-task">Production de documents professionnels assistée par IA pour PME, ONG et écoles</div>
+            <div class="exp-task">Création de visuels graphiques (affiches, flyers) pour structures locales</div>
+            <div class="exp-task">Conseil documentaire et accompagnement de projets institutionnels</div>
+            <div class="exp-task">Interface client 100 % WhatsApp Business avec paiement Mobile Money</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PROJETS -->
+<div class="section" id="projets">
+  <div class="section-inner">
+    <div class="sec-eyebrow">Projets entrepreneuriaux</div>
+    <h2 class="sec-title">Au-delà de mes services</h2>
+    <p class="sec-subtitle">Des projets à fort impact ancrés dans la réalité béninoise, en développement ou en cours de lancement.</p>
+
+    <div class="projets-grid">
+
+      <div class="projet-card">
+        <div class="projet-banner"></div>
+        <div class="projet-body">
+          <div class="projet-cat">🏆 Projet Flagship</div>
+          <div class="projet-nom">Vaudou Heritage Tours</div>
+          <div class="projet-desc">Tour-opérateur premium basé à Ouidah, spécialisé dans le tourisme culturel des racines pour la diaspora africaine mondiale. Expériences immersives Route de l'Esclave, Vodoun et histoire royale du Dahomey.</div>
+          <div class="projet-tags">
+            <span class="projet-tag">Tourisme premium</span>
+            <span class="projet-tag y">Diaspora africaine</span>
+            <span class="projet-tag r">Ouidah</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="projet-card">
+        <div class="projet-banner"></div>
+        <div class="projet-body">
+          <div class="projet-cat">💼 En activité</div>
+          <div class="projet-nom">ArnaudPro Docs</div>
+          <div class="projet-desc">Service de production de documents professionnels assistée par IA et de design graphique pour les structures locales. Interface WhatsApp, paiement Mobile Money, livraison rapide.</div>
+          <div class="projet-tags">
+            <span class="projet-tag">IA appliquée</span>
+            <span class="projet-tag y">PME & ONG</span>
+            <span class="projet-tag r">Ouidah/Bénin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="projet-card">
+        <div class="projet-banner"></div>
+        <div class="projet-body">
+          <div class="projet-cat">🛒 Projet e-commerce</div>
+          <div class="projet-nom">Pichon Express</div>
+          <div class="projet-desc">Boutique e-commerce spécialisée dans l'import-revente de produits sélectionnés (beauté, maison, sport) sourcés sur Alibaba, ciblant la classe moyenne béninoise via Facebook et WhatsApp.</div>
+          <div class="projet-tags">
+            <span class="projet-tag">E-commerce</span>
+            <span class="projet-tag y">Classe moyenne BJ</span>
+            <span class="projet-tag">Alibaba sourcing</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FORMULAIRE DEVIS -->
+<div class="devis-section" id="devis">
+  <div class="devis-inner">
+    <div class="sec-eyebrow">Devis rapide</div>
+    <h2 class="sec-title">Obtenez votre devis<br>en quelques secondes</h2>
+    <p class="sec-subtitle">Remplissez le formulaire — votre demande sera envoyée directement sur WhatsApp et je vous réponds sous 2h.</p>
+
+    <div class="devis-form">
+      <div class="devis-form-header">
+        <div class="devis-form-header-icon">📋</div>
+        <div class="devis-form-header-text">
+          <h3>Formulaire de demande de devis</h3>
+          <p>Gratuit · Sans engagement · Réponse sous 2h</p>
+        </div>
+      </div>
+
+      <div class="devis-form-body" id="devisFormBody">
+
+        <!-- Nom & Téléphone -->
+        <div class="field-group row-2">
+          <div class="field-group">
+            <label for="nom">Votre nom <span class="req">*</span></label>
+            <input type="text" id="nom" placeholder="Ex : Kofi Mensah" maxlength="60">
+          </div>
+          <div class="field-group">
+            <label for="tel">Votre téléphone</label>
+            <input type="tel" id="tel" placeholder="Ex : 97 00 00 00">
+          </div>
+        </div>
+
+        <!-- Type de service -->
+        <div class="field-group">
+          <label for="service">Type de service souhaité <span class="req">*</span></label>
+          <select id="service">
+            <option value="">— Choisir un service —</option>
+            <option value="Documents administratifs">📄 Documents administratifs (rapport, PV, communiqué...)</option>
+            <option value="Lettres & Correspondances">📝 Lettres & Correspondances (motivation, officielle...)</option>
+            <option value="Design graphique">🎨 Design graphique (affiche, flyer, banderole...)</option>
+            <option value="Rapports scolaires & bilans">📊 Rapports scolaires & bilans pédagogiques</option>
+            <option value="Dossiers d'entreprise & ONG">🏢 Dossiers d'entreprise / ONG (statuts, business plan...)</option>
+            <option value="Service express IA">⚡ Service express IA (livraison en moins de 24h)</option>
+            <option value="Autre">🔧 Autre — je vais préciser ci-dessous</option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div class="field-group">
+          <label for="description">Décrivez votre besoin <span class="req">*</span></label>
+          <textarea id="description" placeholder="Ex : J'ai besoin d'un rapport d'activité annuel pour mon ONG, environ 10 pages, avec tableaux et photos..."></textarea>
+        </div>
+
+        <!-- Budget -->
+        <div class="field-group">
+          <label>Budget indicatif</label>
+          <div class="budget-pills" id="budgetPills">
+            <button class="budget-pill" data-val="Moins de 5 000 FCFA">- de 5 000 FCFA</button>
+            <button class="budget-pill" data-val="5 000 – 10 000 FCFA">5 000 – 10 000 FCFA</button>
+            <button class="budget-pill" data-val="10 000 – 25 000 FCFA">10 000 – 25 000 FCFA</button>
+            <button class="budget-pill" data-val="+ de 25 000 FCFA">+ de 25 000 FCFA</button>
+            <button class="budget-pill" data-val="À discuter">À discuter</button>
+          </div>
+        </div>
+
+        <!-- Urgence -->
+        <div class="field-group">
+          <label>Délai souhaité</label>
+          <div class="urgence-toggle" id="urgenceToggle">
+            <button class="urgence-btn" data-val="Urgent (24h)">⚡ Urgent · 24h</button>
+            <button class="urgence-btn" data-val="Normal (2–3 jours)">🕐 Normal · 2–3j</button>
+            <button class="urgence-btn" data-val="Flexible (1 semaine+)">📅 Flexible · 1 sem+</button>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button class="devis-submit" id="devisSubmit" onclick="envoyerDevis()">
+          <span>💬</span> Envoyer ma demande sur WhatsApp
+        </button>
+
+        <p class="devis-note">
+          En cliquant, WhatsApp s'ouvrira avec votre demande déjà rédigée.<br>
+          Aucune donnée n'est stockée. Réponse garantie sous 2h en heures ouvrables.
+        </p>
+
+      </div>
+
+      <!-- Message succès -->
+      <div class="devis-success" id="devisSuccess">
+        <div class="success-icon">✅</div>
+        <div class="success-title">WhatsApp ouvert !</div>
+        <p class="success-sub">Votre demande de devis a été préparée. Envoyez le message dans WhatsApp pour que je la reçoive.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-label">Prêt à collaborer ?</div>
+    <h2 class="cta-title">Votre document professionnel,<br><em>livré en 24h sur WhatsApp</em></h2>
+    <p class="cta-sub">PME, ONG, école ou particulier — décrivez votre besoin, je vous réponds rapidement avec un devis et un délai.</p>
+    <a class="btn-wa-large" href="https://wa.me/2290163581457" target="_blank">
+      <span class="wa-icon">💬</span>
+      Discutons sur WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-tricolor">
+    <div class="ft v"></div><div class="ft j"></div><div class="ft r"></div>
+  </div>
+  <div class="footer-body">
+    <strong>ArnaudPro Docs</strong> · Arnaud AGBOYIHO · Ouidah, Arrondissement de SAVI · Bénin &nbsp;|&nbsp;
+    © 2026 · Tous droits réservés
+  </div>
+</footer>
+
+<script>
+// ── Budget pills
+document.querySelectorAll('.budget-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.budget-pill').forEach(p => p.classList.remove('selected'));
+    pill.classList.add('selected');
+  });
+});
+
+// ── Urgence buttons
+document.querySelectorAll('.urgence-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.urgence-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  });
+});
+
+// ── Navigation active link highlight
+const sections = document.querySelectorAll('div[id], .devis-section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.background = '';
+    a.style.color = '';
+    if (a.getAttribute('href') === '#' + current) {
+      a.style.background = 'var(--g-light)';
+      a.style.color = 'var(--g)';
+    }
+  });
+});
+
+// ── Envoi devis → WhatsApp
+function envoyerDevis() {
+  const nom         = document.getElementById('nom').value.trim();
+  const tel         = document.getElementById('tel').value.trim();
+  const service     = document.getElementById('service').value;
+  const description = document.getElementById('description').value.trim();
+  const budget      = document.querySelector('.budget-pill.selected')?.dataset.val || 'Non précisé';
+  const delai       = document.querySelector('.urgence-btn.selected')?.dataset.val || 'Non précisé';
+
+  // Validation minimale
+  if (!nom) { alert('Veuillez entrer votre nom.'); document.getElementById('nom').focus(); return; }
+  if (!service) { alert('Veuillez choisir un type de service.'); document.getElementById('service').focus(); return; }
+  if (!description) { alert('Veuillez décrire votre besoin.'); document.getElementById('description').focus(); return; }
+
+  // Construction du message WhatsApp
+  const msg = [
+    '👋 Bonjour Arnaud,',
+    '',
+    'Je souhaite obtenir un devis pour votre service *ArnaudPro Docs*.',
+    '',
+    '📌 *Mes coordonnées*',
+    `• Nom : ${nom}`,
+    tel ? `• Téléphone : ${tel}` : null,
+    '',
+    '📄 *Service souhaité*',
+    `• ${service}`,
+    '',
+    '📝 *Description de mon besoin*',
+    description,
+    '',
+    '💰 *Budget indicatif* : ' + budget,
+    '⏰ *Délai souhaité* : ' + delai,
+    '',
+    'Merci de me contacter dès que possible. 🙏',
+  ].filter(l => l !== null).join('\n');
+
+  const url = 'https://wa.me/2290163581457?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank');
+
+  // Afficher message succès
+  document.getElementById('devisFormBody').style.display = 'none';
+  document.getElementById('devisSuccess').classList.add('show');
+
+  // Réinitialiser après 6s
+  setTimeout(() => {
+    document.getElementById('devisFormBody').style.display = 'flex';
+    document.getElementById('devisSuccess').classList.remove('show');
+    document.getElementById('nom').value = '';
+    document.getElementById('tel').value = '';
+    document.getElementById('service').value = '';
+    document.getElementById('description').value = '';
+    document.querySelectorAll('.budget-pill').forEach(p => p.classList.remove('selected'));
+    document.querySelectorAll('.urgence-btn').forEach(b => b.classList.remove('selected'));
+  }, 6000);
+}
+</script>
+</body>
+</html>

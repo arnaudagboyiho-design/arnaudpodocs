@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Packages — Vaudou Heritage Tours · Ouidah, Bénin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --vert: #1A6B3A; --jaune: #D4920C; --rouge: #B83229;
+  --noir: #0E150B; --gris: #5A574F; --trait: #DDD8CD;
+  --fond: #F8F6F2; --blanc: #FFFFFF;
+  --or: #D4920C;
+  --shadow: 0 4px 24px rgba(0,0,0,.1);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,.18);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--fond); color: var(--noir); font-size: 15px; line-height: 1.65; }
+
+/* NAV */
+nav { position: sticky; top: 0; z-index: 999; background: rgba(255,255,255,.92); border-bottom: 1px solid var(--trait); backdrop-filter: blur(8px); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.nav-logo { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; color: var(--noir); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.nav-logo-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--rouge); display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 14px; }
+.nav-menu { display: flex; gap: 24px; align-items: center; }
+.nav-menu a { font-size: 13px; font-weight: 500; color: var(--gris); text-decoration: none; transition: color .15s; }
+.nav-menu a:hover { color: var(--rouge); }
+.nav-cta { background: var(--rouge); color: white; border: none; border-radius: 8px; padding: 8px 16px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif; }
+@media(max-width:640px) { .nav-menu { display: none; } }
+
+/* HERO */
+.hero {
+  padding: 80px 20px 60px;
+  background: linear-gradient(160deg, #0E150B 0%, #1A3A1A 40%, #2C1A0A 100%);
+  text-align: center; color: white; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(255,255,255,.02) 30px, rgba(255,255,255,.02) 31px);
+  pointer-events: none;
+}
+.hero-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-eyebrow { display: inline-block; background: rgba(212,146,12,.15); color: var(--or); border: 1px solid rgba(212,146,12,.3); padding: 6px 14px; border-radius: 20px; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px; }
+.hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 7vw, 60px); font-weight: 700; line-height: 1.1; margin-bottom: 14px; letter-spacing: -.5px; }
+.hero h1 em { font-style: italic; color: var(--or); }
+.hero-sub { font-size: 15px; opacity: .8; line-height: 1.8; max-width: 520px; margin: 0 auto 28px; }
+.hero-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+.chip { font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.8); }
+.chip.or { border-color: rgba(212,146,12,.5); color: var(--or); background: rgba(212,146,12,.1); }
+.hero-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--or); color: white; border: none; border-radius: 10px; padding: 14px 28px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; cursor: pointer; text-decoration: none; box-shadow: 0 4px 16px rgba(212,146,12,.4); transition: transform .15s; }
+.hero-cta:hover { transform: translateY(-2px); }
+
+/* SECTION */
+section { padding: 70px 20px; border-bottom: 1px solid var(--trait); }
+.section-inner { max-width: 1000px; margin: 0 auto; }
+.sec-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--rouge); margin-bottom: 10px; }
+.sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 5vw, 40px); font-weight: 700; line-height: 1.15; margin-bottom: 8px; }
+.sec-title .accent { color: var(--rouge); }
+.sec-desc { font-size: 14px; color: var(--gris); max-width: 580px; margin-bottom: 40px; line-height: 1.8; }
+
+/* PACKAGES */
+.packages { display: flex; flex-direction: column; gap: 40px; }
+.package-card {
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid; grid-template-columns: 1fr 2fr;
+  box-shadow: var(--shadow);
+  transition: box-shadow .2s, transform .2s;
+}
+.package-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+@media(max-width: 700px) { .package-card { grid-template-columns: 1fr; } }
+
+/* Card visuals */
+.package-visual {
+  min-height: 280px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px; padding: 32px 24px;
+}
+.pkg-decouverte .package-visual { background: linear-gradient(135deg, #1A3A1A, #2E5A2E); }
+.pkg-immersion .package-visual  { background: linear-gradient(135deg, #2C1A0A, #5A3510); }
+.pkg-royale .package-visual     { background: linear-gradient(135deg, #0E150B, #2C220A); }
+
+.package-icon { font-size: 64px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.3)); }
+.package-badge {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px; font-weight: 700; padding: 5px 14px;
+  border-radius: 20px; text-transform: uppercase; letter-spacing: .08em;
+}
+.pkg-decouverte .package-badge { background: rgba(26,107,58,.4); color: #A8F0C0; border: 1px solid rgba(168,240,192,.2); }
+.pkg-immersion .package-badge  { background: rgba(212,146,12,.3); color: #F5D580; border: 1px solid rgba(245,213,128,.2); }
+.pkg-royale .package-badge     { background: rgba(212,146,12,.25); color: #F0C840; border: 1px solid rgba(240,200,64,.3); }
+
+.package-duration { font-size: 28px; font-family: 'Cormorant Garamond', serif; font-weight: 700; color: white; line-height: 1; }
+.package-dur-sub  { font-size: 11px; opacity: .6; color: white; }
+
+/* Card body */
+.package-body { padding: 32px; }
+.package-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 700; color: var(--noir);
+  margin-bottom: 4px;
+}
+.package-tagline { font-size: 13px; color: var(--gris); margin-bottom: 20px; font-style: italic; }
+
+.package-prix {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 700; color: var(--rouge);
+  line-height: 1; margin-bottom: 4px;
+}
+.package-prix-sub { font-size: 11px; color: var(--gris); margin-bottom: 20px; }
+
+.inclus-title { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); margin-bottom: 10px; }
+.inclus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 24px; }
+@media(max-width:500px) { .inclus-grid { grid-template-columns: 1fr; } }
+
+.inclus-item {
+  display: flex; gap: 8px; align-items: flex-start;
+  font-size: 13px; color: var(--gris); line-height: 1.5;
+}
+.inclus-item::before { content: '✓'; color: var(--vert); font-weight: 700; flex-shrink: 0; }
+
+.pkg-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--rouge); color: white;
+  border: none; border-radius: 10px; padding: 12px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 800; cursor: pointer;
+  text-decoration: none; transition: opacity .15s;
+}
+.pkg-decouverte .pkg-cta { background: var(--vert); }
+.pkg-immersion .pkg-cta  { background: var(--jaune); color: var(--noir); }
+.pkg-royale .pkg-cta     { background: var(--or); color: var(--noir); }
+.pkg-cta:hover { opacity: .88; }
+
+/* PROGRAMME ACCORDEON */
+.programme-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-left: 12px;
+  background: var(--fond); color: var(--gris);
+  border: 1px solid var(--trait); border-radius: 8px;
+  padding: 8px 14px; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all .15s;
+}
+.programme-toggle:hover { border-color: var(--rouge); color: var(--rouge); }
+.programme { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--trait); }
+.programme.open { display: block; }
+.prog-step { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--trait); }
+.prog-step:last-child { border-bottom: none; }
+.prog-time { font-size: 11px; font-weight: 700; color: var(--rouge); min-width: 60px; padding-top: 2px; }
+.prog-act { font-size: 13px; color: var(--gris); line-height: 1.55; }
+
+/* STATS */
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 16px; margin: 40px 0; }
+.stat { background: var(--blanc); border: 1px solid var(--trait); border-radius: 12px; padding: 20px; text-align: center; }
+.stat-n { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; color: var(--rouge); line-height: 1; }
+.stat-l { font-size: 11px; color: var(--gris); margin-top: 6px; }
+
+/* CTA FINAL */
+.cta-dark {
+  background: linear-gradient(135deg, #0E150B, #1A3A1A);
+  color: white; padding: 60px 40px; border-radius: 16px;
+  text-align: center; margin-top: 40px;
+}
+.cta-dark-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+.cta-dark-title em { font-style: italic; color: var(--or); }
+.cta-dark-sub { font-size: 14px; opacity: .8; margin-bottom: 24px; }
+.cta-dark-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--or); color: white; border: none; border-radius: 10px; padding: 14px 28px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; cursor: pointer; text-decoration: none; transition: transform .15s; }
+.cta-dark-btn:hover { transform: translateY(-2px); }
+
+/* FOOTER */
+footer { background: var(--noir); color: rgba(255,255,255,.5); padding: 60px 20px 40px; }
+.footer-inner { max-width: 1000px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 40px; margin-bottom: 40px; }
+.footer-col h3 { color: white; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.footer-col a { display: block; font-size: 11px; color: rgba(255,255,255,.5); text-decoration: none; margin-bottom: 8px; }
+.footer-col a:hover { color: white; }
+.footer-divider { height: 1px; background: rgba(255,255,255,.1); margin: 32px 0; }
+.footer-bottom { text-align: center; font-size: 11px; }
+.footer-bottom strong { color: var(--or); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="site_arnaud_home.html">
+      <div class="nav-logo-mark">V</div>
+      Vaudou Heritage Tours
+    </a>
+    <div class="nav-menu">
+      <a href="#packages">Packages</a>
+      <a href="#programme">Programme</a>
+      <a href="tarifs.html#tours">Tarifs</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-cta" href="https://wa.me/2290163581457" target="_blank">🌍 Réserver</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">🌍 Ouidah, Bénin</div>
+    <h1>Revenez aux <em>racines</em><br>de l'Afrique</h1>
+    <p class="hero-sub">Expériences immersives sur la Route de l'Esclave, cérémonies vodoun authentiques et histoire royale du Dahomey — conçues pour la diaspora africaine mondiale.</p>
+    <div class="hero-chips">
+      <span class="chip or">👑 Premium</span>
+      <span class="chip">🥁 Vodoun authentique</span>
+      <span class="chip">🌊 Route de l'Esclave</span>
+      <span class="chip">🏛️ Histoire Dahomey</span>
+      <span class="chip">🗺️ Guide bilingue</span>
+    </div>
+    <a class="hero-cta" href="https://wa.me/2290163581457?text=Bonjour%20Arnaud%2C%20je%20souhaite%20r%C3%A9server%20un%20tour%20Vaudou%20Heritage%20Tours." target="_blank">
+      <span>📱</span> Réserver sur WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- STATS -->
+<section style="padding: 40px 20px;">
+  <div class="section-inner">
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n">3</div><div class="stat-l">Packages exclusifs</div></div>
+      <div class="stat"><div class="stat-n">1–5</div><div class="stat-l">Jours d'immersion</div></div>
+      <div class="stat"><div class="stat-n">FR/EN</div><div class="stat-l">Guide bilingue</div></div>
+      <div class="stat"><div class="stat-n">3M+</div><div class="stat-l">Diaspora africaine ciblée</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="section-inner">
+    <div class="sec-eyebrow">Nos packages</div>
+    <h2 class="sec-title">Choisissez votre <span class="accent">immersion</span></h2>
+    <p class="sec-desc">Trois niveaux d'expérience, du découverte au séjour de luxe. Chaque package est personnalisable selon votre groupe.</p>
+
+    <div class="packages">
+
+      <!-- PACKAGE 1 : DÉCOUVERTE -->
+      <div class="package-card pkg-decouverte" id="programme">
+        <div class="package-visual">
+          <div class="package-icon">🌊</div>
+          <div class="package-badge">Découverte</div>
+          <div class="package-duration">1 Jour</div>
+          <div class="package-dur-sub">Journée complète</div>
+        </div>
+        <div class="package-body">
+          <div class="package-name">Découverte Ouidah</div>
+          <div class="package-tagline">L'essentiel de Ouidah en une journée inoubliable</div>
+          <div class="package-prix">45 000 <span style="font-size:18px;">FCFA</span></div>
+          <div class="package-prix-sub">par personne · groupe min. 2 pers.</div>
+
+          <div class="inclus-title">Ce qui est inclus</div>
+          <div class="inclus-grid">
+            <div class="inclus-item">Guide bilingue (FR/EN)</div>
+            <div class="inclus-item">Route de l'Esclave complète</div>
+            <div class="inclus-item">Porte du Non-Retour</div>
+            <div class="inclus-item">Déjeuner traditionnel fon</div>
+            <div class="inclus-item">Visite temple vodoun</div>
+            <div class="inclus-item">Forêt sacrée de Kpassé</div>
+            <div class="inclus-item">Marché artisanal local</div>
+            <div class="inclus-item">Transport Cotonou–Ouidah</div>
+          </div>
+
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <a class="pkg-cta" href="https://wa.me/2290163581457?text=Bonjour%20Arnaud%2C%20je%20veux%20r%C3%A9server%20le%20package%20D%C3%A9couverte%20Ouidah.%20Merci%20de%20me%20contacter." target="_blank">
+              <span>📱</span> Réserver maintenant
+            </a>
+            <button class="programme-toggle" onclick="toggleProg(this)">
+              <span>📋</span> Voir le programme
+            </button>
+          </div>
+
+          <div class="programme">
+            <div class="prog-step"><div class="prog-time">7h00</div><div class="prog-act">Départ de Cotonou, route vers Ouidah (45 min)</div></div>
+            <div class="prog-step"><div class="prog-time">8h00</div><div class="prog-act">Briefing historique avec votre guide — contexte de la traite transatlantique</div></div>
+            <div class="prog-step"><div class="prog-time">9h00</div><div class="prog-act">Parcours Route de l'Esclave : places de vente, arbre de l'Oubli, arbre du Retour</div></div>
+            <div class="prog-step"><div class="prog-time">10h30</div><div class="prog-act">Porte du Non-Retour — moment de recueillement et photos</div></div>
+            <div class="prog-step"><div class="prog-time">11h30</div><div class="prog-act">Visite Forêt sacrée de Kpassé et rencontre avec le clergé vodoun</div></div>
+            <div class="prog-step"><div class="prog-time">13h00</div><div class="prog-act">Déjeuner traditionnel fon dans un restaurant local</div></div>
+            <div class="prog-step"><div class="prog-time">15h00</div><div class="prog-act">Marché artisanal : sculptures, textiles, bronzes, objets rituels</div></div>
+            <div class="prog-step"><div class="prog-time">17h00</div><div class="prog-act">Retour à Cotonou ou hébergement sur place</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PACKAGE 2 : IMMERSION -->
+      <div class="package-card pkg-immersion">
+        <div class="package-visual">
+          <div class="package-icon">🥁</div>
+          <div class="package-badge">Immersion</div>
+          <div class="package-duration">3 Jours</div>
+          <div class="package-dur-sub">2 nuits incluses</div>
+        </div>
+        <div class="package-body">
+          <div class="package-name">Immersion Vodoun</div>
+          <div class="package-tagline">Plongez dans la spiritualité et la culture authentique du Bénin</div>
+          <div class="package-prix">120 000 <span style="font-size:18px;">FCFA</span></div>
+          <div class="package-prix-sub">par personne · 2 nuits · groupe min. 2 pers.</div>
+
+          <div class="inclus-title">Ce qui est inclus</div>
+          <div class="inclus-grid">
+            <div class="inclus-item">Hébergement gîte traditionnel</div>
+            <div class="inclus-item">Tous les repas (6 repas)</div>
+            <div class="inclus-item">Guide bilingue 3 jours</div>
+            <div class="inclus-item">Cérémonie vodoun culturelle</div>
+            <div class="inclus-item">Cours de cuisine fon</div>
+            <div class="inclus-item">Visite Abomey & Palais royal</div>
+            <div class="inclus-item">Atelier danse traditionnelle</div>
+            <div class="inclus-item">Transferts tous trajets</div>
+          </div>
+
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <a class="pkg-cta" href="https://wa.me/2290163581457?text=Bonjour%20Arnaud%2C%20je%20veux%20r%C3%A9server%20le%20package%20Immersion%20Vodoun." target="_blank">
+              <span>📱</span> Réserver maintenant
+            </a>
+            <button class="programme-toggle" onclick="toggleProg(this)">
+              <span>📋</span> Voir le programme
+            </button>
+          </div>
+
+          <div class="programme">
+            <div class="prog-step"><div class="prog-time">Jour 1</div><div class="prog-act">Arrivée, accueil, Route de l'Esclave complète, dîner de bienvenue traditionnel</div></div>
+            <div class="prog-step"><div class="prog-time">Jour 2</div><div class="prog-act">Matin : cérémonie vodoun culturelle avec chants, danses et explications détaillées. Après-midi : cours de cuisine fon (3h) et atelier danse éwé</div></div>
+            <div class="prog-step"><div class="prog-time">Jour 3</div><div class="prog-act">Visite Abomey : Palais royal, musées royaux classés UNESCO. Déjeuner à Abomey. Retour et clôture avec bénédiction traditionnelle</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PACKAGE 3 : ROYALE -->
+      <div class="package-card pkg-royale">
+        <div class="package-visual">
+          <div class="package-icon">👑</div>
+          <div class="package-badge">Premium</div>
+          <div class="package-duration">5 Jours</div>
+          <div class="package-dur-sub">4 nuits premium</div>
+        </div>
+        <div class="package-body">
+          <div class="package-name">Royale Dahomey</div>
+          <div class="package-tagline">L'expérience ultime — la plus exclusive du Bénin</div>
+          <div class="package-prix">250 000 <span style="font-size:18px;">FCFA</span></div>
+          <div class="package-prix-sub">par personne · 4 nuits · groupe min. 2 pers.</div>
+
+          <div class="inclus-title">Ce qui est inclus</div>
+          <div class="inclus-grid">
+            <div class="inclus-item">Hôtel ou gîte premium</div>
+            <div class="inclus-item">Audience famille royale Abomey</div>
+            <div class="inclus-item">Cérémonie vodoun privée</div>
+            <div class="inclus-item">Tracé généalogique personnalisé</div>
+            <div class="inclus-item">Dîner gastronomique gala</div>
+            <div class="inclus-item">Photographe & vidéaste pro</div>
+            <div class="inclus-item">Costumes cérémoniaux offerts</div>
+            <div class="inclus-item">Transferts véhicule climatisé</div>
+          </div>
+
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <a class="pkg-cta" href="https://wa.me/2290163581457?text=Bonjour%20Arnaud%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20package%20Royale%20Dahomey%20(5%20jours).%20Merci%20de%20me%20contacter." target="_blank">
+              <span>📱</span> Réserver maintenant
+            </a>
+            <button class="programme-toggle" onclick="toggleProg(this)">
+              <span>📋</span> Voir le programme
+            </button>
+          </div>
+
+          <div class="programme">
+            <div class="prog-step"><div class="prog-time">Jour 1</div><div class="prog-act">Arrivée aéroport, accueil VIP, installation hôtel premium, dîner de bienvenue gastronomique</div></div>
+            <div class="prog-step"><div class="prog-time">Jour 2</div><div class="prog-act">Parcours complet Route de l'Esclave avec guide expert. Séance photos professionnelle. Soirée culturelle avec conteur traditionnel</div></div>
+            <div class="prog-step"><div class="prog-time">Jour 3</div><div class="prog-act">Cérémonie vodoun privée exclusive. Remise des costumes cérémoniaux. Déjeuner dans une famille royale locale</div></div>
+            <div class="prog-step"><div class="prog-time">Jour 4</div><div class="prog-act">Audience officielle avec famille royale d'Abomey. Visite Palais UNESCO. Session tracé généalogique (votre arbre de vie)</div></div>
+            <div class="prog-step"><div class="prog-time">Jour 5</div><div class="prog-act">Matin libre : marché artisanal, dernières photos. Déjeuner-gala de clôture. Transfert aéroport. Remise du livret souvenir personnalisé</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section style="padding: 60px 20px;">
+  <div class="section-inner">
+    <div class="cta-dark">
+      <h2 class="cta-dark-title">Votre <em>voyage des racines</em> commence ici</h2>
+      <p class="cta-dark-sub">Contactez-moi sur WhatsApp pour choisir votre package, préciser vos dates et recevoir votre confirmation en 24h.</p>
+      <a class="cta-dark-btn" href="https://wa.me/2290163581457?text=Bonjour%20Arnaud%2C%20je%20veux%20en%20savoir%20plus%20sur%20les%20packages%20Vaudou%20Heritage%20Tours." target="_blank">
+        <span>📱</span> Réserver sur WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Vaudou Heritage Tours</h3>
+        <a href="#packages">Packages</a>
+        <a href="tarifs.html#tours">Tarifs</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://wa.me/2290163581457">Réserver</a>
+      </div>
+      <div class="footer-col">
+        <h3>ArnaudPro Docs</h3>
+        <a href="site_arnaud_home.html#docs">Services</a>
+        <a href="portfolio_arnaud.html">Portfolio</a>
+        <a href="tarifs.html">Tarifs</a>
+      </div>
+      <div class="footer-col">
+        <h3>Navigation</h3>
+        <a href="site_arnaud_home.html">Accueil</a>
+        <a href="blog.html">Blog</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="galerie.html">Galerie</a>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <a href="https://wa.me/2290163581457">WhatsApp +229 01 63 58 14 57</a>
+        <a href="#">Ouidah, Bénin</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom"><p><strong>Vaudou Heritage Tours</strong> · Arnaud AGBOYIHO © 2026</p></div>
+  </div>
+</footer>
+
+<script>
+function toggleProg(btn) {
+  const prog = btn.closest('.package-body').querySelector('.programme');
+  prog.classList.toggle('open');
+  btn.textContent = prog.classList.contains('open') ? '📋 Masquer le programme' : '📋 Voir le programme';
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À propos d'Arnaud — Parcours & Vision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --vert: #1A6B3A;
+  --jaune: #D4920C;
+  --rouge: #B83229;
+  --noir: #0E150B;
+  --gris: #5A574F;
+  --trait: #DDD8CD;
+  --fond: #F8F6F2;
+  --blanc: #FFFFFF;
+  --shadow: 0 4px 24px rgba(0,0,0,.1);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--fond);
+  color: var(--noir);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ══ NAV ══ */
+nav {
+  position: sticky; top: 0; z-index: 999;
+  background: rgba(255,255,255,.92);
+  border-bottom: 1px solid var(--trait);
+  backdrop-filter: blur(8px);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.nav-logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800; font-size: 18px; color: var(--noir);
+  text-decoration: none; display: flex; align-items: center; gap: 10px;
+}
+.nav-logo-mark {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--vert);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 800; font-size: 14px;
+}
+.nav-menu {
+  display: flex; gap: 28px; align-items: center;
+}
+.nav-menu a {
+  font-size: 13px; font-weight: 500; color: var(--gris);
+  text-decoration: none; transition: color .15s;
+}
+.nav-menu a:hover { color: var(--vert); }
+.nav-cta {
+  background: #25D366; color: white;
+  border: none; border-radius: 8px; padding: 8px 16px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+@media(max-width: 640px) {
+  .nav-menu { display: none; }
+}
+
+/* ══ HERO ══ */
+.hero {
+  padding: 60px 20px 40px;
+  background: linear-gradient(135deg, var(--fond) 0%, #F0EDE4 100%);
+  text-align: center;
+}
+.hero-inner { max-width: 900px; margin: 0 auto; }
+.hero-label {
+  display: inline-block;
+  background: rgba(26,107,58,.1); color: var(--vert);
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: 700; line-height: 1.15;
+  margin-bottom: 12px;
+}
+.hero-desc {
+  font-size: 15px; color: var(--gris); line-height: 1.8;
+}
+
+/* ══ SECTION ══ */
+section { padding: 60px 20px; border-bottom: 1px solid var(--trait); }
+.section-inner { max-width: 900px; margin: 0 auto; }
+
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; font-weight: 700; margin-bottom: 8px;
+}
+.sec-desc { font-size: 14px; color: var(--gris); margin-bottom: 32px; }
+
+/* ══ BIO GRID ══ */
+.bio-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 40px; margin-bottom: 40px;
+}
+@media(max-width:700px) {
+  .bio-grid { grid-template-columns: 1fr; }
+}
+
+.bio-text p { font-size: 14px; line-height: 1.8; margin-bottom: 16px; color: #3A3630; }
+.bio-text strong { color: var(--vert); font-weight: 600; }
+
+.bio-photo {
+  aspect-ratio: 3/4; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(26,107,58,.1), rgba(212,146,12,.1));
+  border: 1px solid var(--trait);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 80px;
+}
+
+/* ══ VALUES ══ */
+.values-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.value-card {
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.value-icon { font-size: 40px; margin-bottom: 12px; }
+.value-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px; font-weight: 700; color: var(--noir);
+  margin-bottom: 8px;
+}
+.value-text { font-size: 13px; color: var(--gris); line-height: 1.7; }
+
+/* ══ TIMELINE ══ */
+.timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 19px; top: 24px; bottom: 24px; width: 2px;
+  background: linear-gradient(to bottom, var(--vert), rgba(26,107,58,.1));
+}
+.timeline-item {
+  display: flex; gap: 20px; padding-bottom: 32px;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 2px solid var(--vert); background: var(--blanc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0; z-index: 1;
+}
+.timeline-body {
+  flex: 1; padding-top: 4px;
+}
+.timeline-year {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 700; color: var(--vert);
+  margin-bottom: 4px;
+}
+.timeline-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px; font-weight: 700; color: var(--noir);
+  margin-bottom: 4px;
+}
+.timeline-text { font-size: 13px; color: var(--gris); line-height: 1.7; }
+
+/* ══ STATS ══ */
+.stats-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px; margin-bottom: 40px;
+}
+.stat-card {
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  padding: 20px; text-align: center;
+}
+.stat-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; font-weight: 700; color: var(--vert); line-height: 1;
+}
+.stat-l { font-size: 11px; color: var(--gris); margin-top: 8px; }
+
+/* ══ CTA ══ */
+.cta-section {
+  background: var(--vert); color: white;
+  padding: 48px 32px; border-radius: 12px;
+  text-align: center;
+  margin: 40px 0;
+}
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 700; margin-bottom: 10px;
+}
+.cta-sub { font-size: 14px; opacity: .9; margin-bottom: 20px; }
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: white; color: var(--vert);
+  border: none; border-radius: 10px; padding: 12px 24px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 800; cursor: pointer;
+  text-decoration: none;
+}
+.cta-btn:hover { opacity: .88; }
+
+/* ══ FOOTER ══ */
+footer {
+  background: var(--noir); color: rgba(255,255,255,.5);
+  padding: 60px 20px 40px;
+}
+.footer-inner { max-width: 900px; margin: 0 auto; }
+.footer-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 40px; margin-bottom: 40px;
+}
+.footer-col h3 {
+  color: white; font-size: 13px; font-weight: 700; margin-bottom: 12px;
+}
+.footer-col a {
+  display: block; font-size: 11px; color: rgba(255,255,255,.5);
+  text-decoration: none; margin-bottom: 8px;
+  transition: color .15s;
+}
+.footer-col a:hover { color: white; }
+.footer-divider {
+  height: 1px; background: rgba(255,255,255,.1);
+  margin: 32px 0;
+}
+.footer-bottom {
+  text-align: center; font-size: 11px;
+}
+.footer-bottom strong { color: var(--vert); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="site_arnaud_home.html">
+      <div class="nav-logo-mark">A</div>
+      Arnaud
+    </a>
+    <div class="nav-menu">
+      <a href="site_arnaud_home.html#docs">Services</a>
+      <a href="site_arnaud_home.html#tours">Projets</a>
+      <a href="blog.html">Blog</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="a-propos.html" style="color: var(--vert);">À propos</a>
+      <a class="nav-cta" href="https://wa.me/2290163581457" target="_blank">💬 Contacter</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">👤 Mon histoire</div>
+    <h1>Arnaud AGBOYIHO</h1>
+    <p class="hero-desc">Géographe, entrepreneur et passionné par la valorisation des talents et des territoires béninois.</p>
+  </div>
+</div>
+
+<!-- BIO -->
+<section>
+  <div class="section-inner">
+    <div class="bio-grid">
+      <div class="bio-text">
+        <p>Je suis né et j'ai grandi à <strong>Ouidah, dans l'arrondissement de SAVI</strong>. Ce territoire chargé d'histoire m'a profondément marqué. Dès le lycée, j'ai réalisé qu'il y avait un fossé entre le potentiel incroyable de ma région et sa valorisation concrète.</p>
+
+        <p>Ma formation en <strong>Géographie et Aménagement du Territoire à l'Université d'Abomey-Calavi</strong> (licence 2024) m'a donné les outils intellectuels pour comprendre cette dynamique. Mais j'ai rapidement compris que la théorie sans l'action n'était qu'un luxe.</p>
+
+        <p>J'ai donc <strong>embrassé l'entrepreneuriat</strong> en fondant deux projets distincts et complémentaires : <strong>ArnaudPro Docs</strong>, pour démocratiser l'accès à des documents professionnels de qualité via l'IA, et <strong>Vaudou Heritage Tours</strong>, pour positionner Ouidah comme destination mondiale du tourisme des racines africaines.</p>
+
+        <p>Au-delà de ces ventures, je suis <strong>Secrétaire Général de l'ONG ALAFIA GBÈNIFA DÒ GBELIDJI</strong>, où j'œuvre à la mobilisation communautaire et l'insertion des jeunes. Chaque rôle m'apprend quelque chose de nouveau sur la <strong>résilience, l'adaptation et le service.</strong></p>
+      </div>
+      <div class="bio-photo">🧑‍💼</div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section>
+  <div class="section-inner">
+    <h2 class="sec-title">Mes valeurs</h2>
+    <p class="sec-desc">Ce qui guide chacune de mes décisions et projets.</p>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🌱</div>
+        <div class="value-title">Ancrage local</div>
+        <div class="value-text">Aucun projet sans maitrise du terrain. Je crois aux solutions qui naissent du partage direct avec les communautés.</div>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">⚡</div>
+        <div class="value-title">Excellence</div>
+        <div class="value-text">Les détails définissent les produits. Chaque document, chaque expérience doit refléter une qualité non-négociable.</div>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <div class="value-title">Inclusion</div>
+        <div class="value-text">La création de valeur doit bénéficier à plusieurs. Femmes, jeunes, communautés — tous doivent en tirer un avantage.</div>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🔄</div>
+        <div class="value-title">Durabilité</div>
+        <div class="value-text">Croissance rapide est tentante, mais croissance durable est ce qui compte. Chaque décision tient compte des 5 années à venir.</div>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🌍</div>
+        <div class="value-title">Connexion mondiale</div>
+        <div class="value-text">Ouidah est local, mais son patrimoine est universel. Je travaille pour relier les talents béninois aux opportunités globales.</div>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🧠</div>
+        <div class="value-title">Apprentissage</div>
+        <div class="value-text">Chaque échec, chaque succès enseigne. Je reste un étudiant perpétuel des affaires et de la vie.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+  <div class="section-inner">
+    <h2 class="sec-title">Mon parcours</h2>
+    <p class="sec-desc">Les jalons qui m'ont amené où je suis aujourd'hui.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">🎓</div>
+        <div class="timeline-body">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-title">Licence en Géographie & Aménagement du Territoire</div>
+          <div class="timeline-text">Université d'Abomey-Calavi. Mémoire de fin d'études sur la valorisation du patrimoine culturel et l'aménagement du territoire à Ouidah.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">💼</div>
+        <div class="timeline-body">
+          <div class="timeline-year">2023–2025</div>
+          <div class="timeline-title">Secrétaire Comptable · École Primaire La Persévérance</div>
+          <div class="timeline-text">Gestion administrative, comptabilité, production de rapports pédagogiques annuels pour une école de 200+ élèves. Expérience transférable en gestion de projets.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">🌿</div>
+        <div class="timeline-body">
+          <div class="timeline-year">2023–Présent</div>
+          <div class="timeline-title">Secrétaire Général · ONG ALAFIA GBÈNIFA DÒ GBELIDJI</div>
+          <div class="timeline-text">Gouvernance, mobilisation communautaire, soutien aux candidats aux examens, coordination avec les autorités locales. Appris les enjeux réels de l'insertion et de la solidarité.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">🚀</div>
+        <div class="timeline-body">
+          <div class="timeline-year">2025</div>
+          <div class="timeline-title">Fondation de Vaudou Heritage Tours</div>
+          <div class="timeline-text">Lancement d'un tour-opérateur premium axé sur le tourisme culturel des racines. Début des prospections auprès de la diaspora africaine.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">⚡</div>
+        <div class="timeline-body">
+          <div class="timeline-year">2025</div>
+          <div class="timeline-title">Création d'ArnaudPro Docs</div>
+          <div class="timeline-text">Service de production de documents professionnels assistée par IA. Permet aux PME et ONG d'accéder à des livrables de qualité via WhatsApp.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">🎯</div>
+        <div class="timeline-body">
+          <div class="timeline-year">2026</div>
+          <div class="timeline-title">Vision 2026–2028 : Scalabilité régionale</div>
+          <div class="timeline-text">Extension de Vaudou Heritage Tours vers d'autres villes (Abomey, Porto-Novo, Natitingou). Franchises d'ArnaudPro Docs au Togo et Burkina. Croissance organique ancrée dans la qualité.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section>
+  <div class="section-inner">
+    <h2 class="sec-title">En chiffres</h2>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-n">100+</div>
+        <div class="stat-l">Documents produits</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">25+</div>
+        <div class="stat-l">Clients ONG/PME</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">3</div>
+        <div class="stat-l">Packages tours</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">2</div>
+        <div class="stat-l">Entreprises lancées</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-section" style="margin: 60px 20px 0; max-width: 860px; margin-left: auto; margin-right: auto;">
+  <h3 class="cta-title">Travaillons ensemble</h3>
+  <p class="cta-sub">Je suis toujours ouvert à de nouvelles collaborations, partenariats ou opportunités qui accélèrent la vision.</p>
+  <a class="cta-btn" href="https://wa.me/2290163581457" target="_blank">
+    <span>💬</span> Discutons sur WhatsApp
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>ArnaudPro Docs</h3>
+        <a href="site_arnaud_home.html#docs">Services</a>
+        <a href="portfolio_arnaud.html">Portfolio</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="https://wa.me/2290163581457">Commander</a>
+      </div>
+      <div class="footer-col">
+        <h3>Vaudou Heritage Tours</h3>
+        <a href="site_arnaud_home.html#tours">À propos</a>
+        <a href="tarifs.html#tours">Packages</a>
+        <a href="blog.html">Actualités</a>
+        <a href="https://wa.me/2290163581457">Réserver</a>
+      </div>
+      <div class="footer-col">
+        <h3>Navigation</h3>
+        <a href="site_arnaud_home.html">Accueil</a>
+        <a href="blog.html">Blog</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="tarifs.html">Tarifs</a>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <a href="https://wa.me/2290163581457">WhatsApp +229 01 63 58 14 57</a>
+        <a href="#">Email · Bientôt</a>
+        <a href="#">Ouidah, Bénin</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p><strong>Arnaud AGBOYIHO</strong> © 2026 · ArnaudPro Docs & Vaudou Heritage Tours</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

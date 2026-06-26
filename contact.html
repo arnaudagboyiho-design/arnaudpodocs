@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Arnaud AGBOYIHO · Ouidah, Bénin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --vert: #1A6B3A; --jaune: #D4920C; --rouge: #B83229;
+  --noir: #0E150B; --gris: #5A574F; --trait: #DDD8CD;
+  --fond: #F8F6F2; --blanc: #FFFFFF;
+  --shadow: 0 4px 24px rgba(0,0,0,.1);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,.16);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--fond); color: var(--noir); font-size: 15px; line-height: 1.65; }
+
+/* NAV */
+nav { position: sticky; top: 0; z-index: 999; background: rgba(255,255,255,.92); border-bottom: 1px solid var(--trait); backdrop-filter: blur(8px); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.nav-logo { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; color: var(--noir); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.nav-logo-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--vert); display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 14px; }
+.nav-menu { display: flex; gap: 24px; align-items: center; }
+.nav-menu a { font-size: 13px; font-weight: 500; color: var(--gris); text-decoration: none; transition: color .15s; }
+.nav-menu a:hover { color: var(--vert); }
+.nav-cta { background: #25D366; color: white; border: none; border-radius: 8px; padding: 8px 16px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif; }
+@media(max-width:640px) { .nav-menu { display: none; } }
+
+/* HERO */
+.hero { padding: 60px 20px 40px; background: linear-gradient(135deg, var(--fond) 0%, #F0EDE4 100%); text-align: center; }
+.hero-label { display: inline-block; background: rgba(26,107,58,.1); color: var(--vert); padding: 6px 14px; border-radius: 20px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; }
+.hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 6vw, 48px); font-weight: 700; line-height: 1.15; margin-bottom: 12px; }
+.hero-desc { font-size: 15px; color: var(--gris); line-height: 1.8; max-width: 600px; margin: 0 auto; }
+
+/* GRID */
+section { padding: 60px 20px; border-bottom: 1px solid var(--trait); }
+.section-inner { max-width: 1000px; margin: 0 auto; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+@media(max-width:700px) { .contact-grid { grid-template-columns: 1fr; } }
+
+/* INFO CARDS */
+.info-card { background: var(--blanc); border: 1px solid var(--trait); border-radius: 12px; padding: 20px; display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px; transition: box-shadow .2s; }
+.info-card:hover { box-shadow: var(--shadow); }
+.info-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(26,107,58,.1); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.info-icon.y { background: rgba(212,146,12,.1); }
+.info-icon.r { background: rgba(184,50,41,.1); }
+.info-label { font-size: 11px; color: var(--gris); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; margin-bottom: 4px; }
+.info-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; color: var(--noir); }
+.info-sub { font-size: 12px; color: var(--gris); margin-top: 3px; }
+.info-link { font-size: 12px; color: var(--vert); font-weight: 600; text-decoration: none; margin-top: 6px; display: inline-block; }
+.info-link:hover { text-decoration: underline; }
+
+/* FORM */
+.form-panel { background: var(--blanc); border: 1px solid var(--trait); border-radius: 16px; overflow: hidden; }
+.form-header { background: var(--vert); padding: 20px 24px; display: flex; gap: 12px; align-items: center; }
+.form-header-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.form-header-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; color: white; }
+.form-header-sub { font-size: 11px; color: rgba(255,255,255,.7); margin-top: 2px; }
+
+.form-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+
+label { font-size: 12px; font-weight: 600; color: var(--noir); display: flex; flex-direction: column; gap: 5px; }
+
+input, select, textarea {
+  width: 100%; padding: 11px 14px; border: 1.5px solid var(--trait); border-radius: 8px;
+  font-family: 'Inter', sans-serif; font-size: 14px; color: var(--noir); background: var(--fond);
+  outline: none; transition: border-color .15s, box-shadow .15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--vert); box-shadow: 0 0 0 3px rgba(26,107,58,.1); }
+input::placeholder, textarea::placeholder { color: #B0AEA8; }
+textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+
+select {
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231A6B3A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; cursor: pointer;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:500px) { .form-row { grid-template-columns: 1fr; } }
+
+.submit-btn { width: 100%; padding: 14px; background: #25D366; color: white; border: none; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 16px rgba(37,211,102,.3); transition: transform .15s; }
+.submit-btn:hover { transform: translateY(-2px); }
+.form-note { text-align: center; font-size: 11px; color: var(--gris); margin-top: 6px; }
+
+/* SUCCESS */
+.form-success { display: none; flex-direction: column; align-items: center; gap: 12px; padding: 40px 24px; text-align: center; }
+.form-success.show { display: flex; }
+.success-icon { font-size: 52px; }
+.success-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: var(--vert); }
+.success-sub { font-size: 13px; color: var(--gris); }
+
+/* CARTE */
+.map-container { border-radius: 12px; overflow: hidden; border: 1px solid var(--trait); margin-top: 40px; }
+.map-header { background: var(--noir); padding: 14px 20px; display: flex; align-items: center; gap: 10px; }
+.map-header span { color: white; font-size: 13px; font-weight: 600; }
+.map-frame { background: linear-gradient(135deg, #E8F5EE, #D4EDDA); height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.map-pin { font-size: 48px; }
+.map-label { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; color: var(--vert); }
+.map-sub { font-size: 13px; color: var(--gris); }
+.map-link { display: inline-flex; align-items: center; gap: 6px; background: var(--vert); color: white; border-radius: 8px; padding: 10px 18px; font-size: 12px; font-weight: 700; text-decoration: none; margin-top: 4px; transition: opacity .15s; }
+.map-link:hover { opacity: .88; }
+
+/* DISPONIBILITES */
+.horaires { margin-top: 32px; }
+.horaire-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--trait); font-size: 13px; }
+.horaire-row:last-child { border-bottom: none; }
+.horaire-jour { color: var(--gris); }
+.horaire-val { font-weight: 600; color: var(--noir); }
+.badge-dispo { background: rgba(26,107,58,.1); color: var(--vert); padding: 2px 8px; border-radius: 20px; font-size: 10px; font-weight: 700; }
+.badge-closed { background: rgba(184,50,41,.1); color: var(--rouge); padding: 2px 8px; border-radius: 20px; font-size: 10px; font-weight: 700; }
+
+/* RESEAUX */
+.reseaux { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.reseau-btn { display: flex; align-items: center; gap: 8px; background: var(--blanc); border: 1px solid var(--trait); border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--noir); transition: all .15s; }
+.reseau-btn:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+
+/* FOOTER */
+footer { background: var(--noir); color: rgba(255,255,255,.5); padding: 60px 20px 40px; }
+.footer-inner { max-width: 1000px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px; margin-bottom: 40px; }
+.footer-col h3 { color: white; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.footer-col a { display: block; font-size: 11px; color: rgba(255,255,255,.5); text-decoration: none; margin-bottom: 8px; }
+.footer-col a:hover { color: white; }
+.footer-divider { height: 1px; background: rgba(255,255,255,.1); margin: 32px 0; }
+.footer-bottom { text-align: center; font-size: 11px; }
+.footer-bottom strong { color: var(--vert); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="site_arnaud_home.html">
+      <div class="nav-logo-mark">A</div>
+      Arnaud
+    </a>
+    <div class="nav-menu">
+      <a href="site_arnaud_home.html#docs">Services</a>
+      <a href="site_arnaud_home.html#tours">Projets</a>
+      <a href="blog.html">Blog</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="a-propos.html">À propos</a>
+      <a class="nav-cta" href="https://wa.me/2290163581457" target="_blank" style="color:var(--vert);">💬 Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-label">📍 Contact</div>
+    <h1>Travaillons ensemble</h1>
+    <p class="hero-desc">Basé à Ouidah, disponible partout au Bénin. WhatsApp reste le moyen le plus rapide pour me joindre.</p>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section>
+  <div class="section-inner">
+    <div class="contact-grid">
+
+      <!-- FORMULAIRE -->
+      <div>
+        <div class="form-panel">
+          <div class="form-header">
+            <div class="form-header-icon">💬</div>
+            <div>
+              <div class="form-header-title">Envoyer un message</div>
+              <div class="form-header-sub">S'ouvre directement dans WhatsApp · Réponse sous 2h</div>
+            </div>
+          </div>
+
+          <div class="form-body" id="contactForm">
+            <div class="form-row">
+              <label>Votre nom
+                <input type="text" id="c-nom" placeholder="Ex : Kofi Mensah">
+              </label>
+              <label>Téléphone
+                <input type="tel" id="c-tel" placeholder="Ex : 97 00 00 00">
+              </label>
+            </div>
+
+            <label>Objet du message
+              <select id="c-objet">
+                <option value="">— Choisir un objet —</option>
+                <option value="Demande de devis ArnaudPro Docs">📄 Demande de devis ArnaudPro Docs</option>
+                <option value="Réservation Vaudou Heritage Tours">🌍 Réservation Vaudou Heritage Tours</option>
+                <option value="Partenariat / Collaboration">🤝 Partenariat / Collaboration</option>
+                <option value="Question sur les tarifs">💰 Question sur les tarifs</option>
+                <option value="Autre demande">✏️ Autre demande</option>
+              </select>
+            </label>
+
+            <label>Message
+              <textarea id="c-message" placeholder="Décrivez votre besoin en quelques lignes..."></textarea>
+            </label>
+
+            <button class="submit-btn" onclick="envoyerContact()">
+              <span>📲</span> Envoyer via WhatsApp
+            </button>
+            <p class="form-note">Aucune donnée stockée · Réponse garantie sous 2h en heures ouvrables</p>
+          </div>
+
+          <div class="form-success" id="contactSuccess">
+            <div class="success-icon">✅</div>
+            <div class="success-title">Message préparé !</div>
+            <p class="success-sub">WhatsApp s'est ouvert avec votre message. Envoyez-le pour que je le reçoive.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INFOS -->
+      <div>
+        <!-- Coordonnées -->
+        <div class="info-card">
+          <div class="info-icon">📱</div>
+          <div>
+            <div class="info-label">WhatsApp (prioritaire)</div>
+            <div class="info-value">+229 01 63 58 14 57</div>
+            <div class="info-sub">Réponse garantie sous 2h</div>
+            <a class="info-link" href="https://wa.me/2290163581457" target="_blank">Ouvrir WhatsApp →</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon y">📍</div>
+          <div>
+            <div class="info-label">Localisation</div>
+            <div class="info-value">Ouidah, Arrondissement de SAVI</div>
+            <div class="info-sub">République du Bénin, Afrique de l'Ouest</div>
+            <a class="info-link" href="https://maps.google.com/?q=Ouidah+Benin" target="_blank">Voir sur Google Maps →</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon r">⏰</div>
+          <div>
+            <div class="info-label">Disponibilité</div>
+            <div class="info-value">Lun–Sam : 8h–20h</div>
+            <div class="info-sub">Dimanche : urgent uniquement</div>
+          </div>
+        </div>
+
+        <!-- Disponibilités détaillées -->
+        <div class="horaires">
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:15px; font-weight:700; margin-bottom:8px;">Horaires de disponibilité</h3>
+          <div class="horaire-row"><span class="horaire-jour">Lundi – Vendredi</span><span class="horaire-val">8h00 – 20h00 <span class="badge-dispo">Disponible</span></span></div>
+          <div class="horaire-row"><span class="horaire-jour">Samedi</span><span class="horaire-val">9h00 – 18h00 <span class="badge-dispo">Disponible</span></span></div>
+          <div class="horaire-row"><span class="horaire-jour">Dimanche</span><span class="horaire-val">Urgences uniquement <span class="badge-closed">Limité</span></span></div>
+        </div>
+
+        <!-- Réseaux sociaux -->
+        <div style="margin-top:24px;">
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:15px; font-weight:700; margin-bottom:12px;">Retrouvez-moi aussi sur</h3>
+          <div class="reseaux">
+            <a class="reseau-btn" href="https://wa.me/2290163581457" target="_blank"><span>💬</span> WhatsApp</a>
+            <a class="reseau-btn" href="#"><span>📘</span> Facebook</a>
+            <a class="reseau-btn" href="#"><span>📸</span> Instagram</a>
+            <a class="reseau-btn" href="#"><span>💼</span> LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTE OUIDAH -->
+    <div class="map-container">
+      <div class="map-header">
+        <span>📍 Localisation — Ouidah, Bénin</span>
+      </div>
+      <div class="map-frame">
+        <div class="map-pin">📍</div>
+        <div class="map-label">Ouidah · Arrondissement de SAVI</div>
+        <div class="map-sub">Littoral, République du Bénin</div>
+        <a class="map-link" href="https://maps.google.com/?q=Ouidah+Benin" target="_blank">
+          <span>🗺️</span> Ouvrir dans Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ CONTACT -->
+<section>
+  <div class="section-inner">
+    <h2 style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; margin-bottom:8px;">Questions fréquentes</h2>
+    <p style="color:var(--gris); margin-bottom:28px;">Les réponses aux interrogations les plus courantes.</p>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:16px;">
+      <div style="background:var(--blanc); border:1px solid var(--trait); border-radius:10px; padding:20px;">
+        <div style="font-weight:700; margin-bottom:8px; font-size:14px;">💳 Quels paiements acceptez-vous ?</div>
+        <div style="font-size:13px; color:var(--gris); line-height:1.7;">Mobile Money uniquement (Orange Money, MTN, Moov). Paiement avant production pour les nouveaux clients.</div>
+      </div>
+      <div style="background:var(--blanc); border:1px solid var(--trait); border-radius:10px; padding:20px;">
+        <div style="font-weight:700; margin-bottom:8px; font-size:14px;">📦 Comment livrez-vous ?</div>
+        <div style="font-size:13px; color:var(--gris); line-height:1.7;">Livraison directement sur WhatsApp. Fichiers Word, PDF, ou images selon votre besoin.</div>
+      </div>
+      <div style="background:var(--blanc); border:1px solid var(--trait); border-radius:10px; padding:20px;">
+        <div style="font-weight:700; margin-bottom:8px; font-size:14px;">🔄 Puis-je modifier après livraison ?</div>
+        <div style="font-size:13px; color:var(--gris); line-height:1.7;">Révisions gratuites pendant 7 jours. Au-delà, un forfait révision s'applique selon le volume.</div>
+      </div>
+      <div style="background:var(--blanc); border:1px solid var(--trait); border-radius:10px; padding:20px;">
+        <div style="font-weight:700; margin-bottom:8px; font-size:14px;">🌍 Servez-vous hors de Ouidah ?</div>
+        <div style="font-size:13px; color:var(--gris); line-height:1.7;">Oui. Livraison digitale dans tout le Bénin et à l'international via WhatsApp et email.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>ArnaudPro Docs</h3>
+        <a href="site_arnaud_home.html#docs">Services</a>
+        <a href="portfolio_arnaud.html">Portfolio</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="https://wa.me/2290163581457">Commander</a>
+      </div>
+      <div class="footer-col">
+        <h3>Vaudou Heritage Tours</h3>
+        <a href="site_arnaud_home.html#tours">À propos</a>
+        <a href="tarifs.html#tours">Packages</a>
+        <a href="https://wa.me/2290163581457">Réserver</a>
+      </div>
+      <div class="footer-col">
+        <h3>Navigation</h3>
+        <a href="site_arnaud_home.html">Accueil</a>
+        <a href="blog.html">Blog</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="galerie.html">Galerie</a>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <a href="https://wa.me/2290163581457">WhatsApp +229 01 63 58 14 57</a>
+        <a href="#">Ouidah, Arrondissement SAVI</a>
+        <a href="#">République du Bénin</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom"><p><strong>Arnaud AGBOYIHO</strong> © 2026 · ArnaudPro Docs & Vaudou Heritage Tours</p></div>
+  </div>
+</footer>
+
+<script>
+function envoyerContact() {
+  const nom = document.getElementById('c-nom').value.trim();
+  const tel = document.getElementById('c-tel').value.trim();
+  const objet = document.getElementById('c-objet').value;
+  const message = document.getElementById('c-message').value.trim();
+
+  if (!objet) { alert('Veuillez choisir un objet.'); return; }
+  if (!message) { alert('Veuillez écrire un message.'); return; }
+
+  const txt = [
+    `👋 Bonjour Arnaud,`,
+    ``,
+    `📌 *Objet :* ${objet}`,
+    nom ? `👤 *Nom :* ${nom}` : null,
+    tel ? `📱 *Tél :* ${tel}` : null,
+    ``,
+    `💬 *Message :*`,
+    message,
+    ``,
+    `Merci de me répondre dès que possible. 🙏`
+  ].filter(l => l !== null).join('\n');
+
+  window.open(`https://wa.me/2290163581457?text=${encodeURIComponent(txt)}`, '_blank');
+
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('contactSuccess').classList.add('show');
+
+  setTimeout(() => {
+    document.getElementById('contactForm').style.display = 'flex';
+    document.getElementById('contactSuccess').classList.remove('show');
+    document.getElementById('c-nom').value = '';
+    document.getElementById('c-tel').value = '';
+    document.getElementById('c-objet').value = '';
+    document.getElementById('c-message').value = '';
+  }, 5000);
+}
+</script>
+
+</body>
+</html>

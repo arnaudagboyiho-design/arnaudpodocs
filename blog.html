@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Conseils & Actualités | Arnaud AGBOYIHO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --vert: #1A6B3A;
+  --jaune: #D4920C;
+  --rouge: #B83229;
+  --noir: #0E150B;
+  --gris: #5A574F;
+  --trait: #DDD8CD;
+  --fond: #F8F6F2;
+  --blanc: #FFFFFF;
+  --shadow: 0 4px 24px rgba(0,0,0,.1);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--fond);
+  color: var(--noir);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══ NAV ══ */
+nav {
+  position: sticky; top: 0; z-index: 999;
+  background: rgba(255,255,255,.92);
+  border-bottom: 1px solid var(--trait);
+  backdrop-filter: blur(8px);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.nav-logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800; font-size: 18px; color: var(--noir);
+  text-decoration: none; display: flex; align-items: center; gap: 10px;
+}
+.nav-logo-mark {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--vert);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 800; font-size: 14px;
+}
+.nav-menu {
+  display: flex; gap: 28px; align-items: center;
+}
+.nav-menu a {
+  font-size: 13px; font-weight: 500; color: var(--gris);
+  text-decoration: none; transition: color .15s;
+}
+.nav-menu a:hover { color: var(--vert); }
+.nav-cta {
+  background: #25D366; color: white;
+  border: none; border-radius: 8px; padding: 8px 16px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.nav-cta:hover { opacity: .88; }
+
+@media(max-width: 640px) {
+  .nav-menu { display: none; }
+}
+
+/* ══ HERO ══ */
+.hero {
+  padding: 60px 20px 40px;
+  background: linear-gradient(135deg, var(--fond) 0%, #F0EDE4 100%);
+  text-align: center;
+}
+.hero-inner { max-width: 800px; margin: 0 auto; }
+.hero-label {
+  display: inline-block;
+  background: rgba(26,107,58,.1); color: var(--vert);
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: 700; line-height: 1.15;
+  margin-bottom: 12px;
+}
+.hero-desc {
+  font-size: 15px; color: var(--gris); line-height: 1.8;
+}
+
+/* ══ SECTION ══ */
+section { padding: 60px 20px; border-bottom: 1px solid var(--trait); }
+.section-inner { max-width: 900px; margin: 0 auto; }
+
+/* ══ ARTICLES GRID ══ */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px; margin-top: 40px;
+}
+.article-card {
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: box-shadow .2s, transform .2s;
+}
+.article-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+
+.article-cover {
+  height: 140px; background: linear-gradient(135deg, #E8F5EE, #FEF5E0);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px; border-bottom: 1px solid var(--trait);
+}
+
+.article-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+
+.article-meta {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 11px; color: var(--gris);
+}
+.article-cat {
+  display: inline-block;
+  background: rgba(26,107,58,.1); color: var(--vert);
+  padding: 3px 9px; border-radius: 20px;
+  font-weight: 600;
+}
+.article-cat.tour { background: rgba(184,50,41,.1); color: var(--rouge); }
+
+.article-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px; font-weight: 700; color: var(--noir);
+  line-height: 1.3;
+}
+
+.article-excerpt { font-size: 13px; color: var(--gris); line-height: 1.7; flex: 1; }
+
+.article-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 4px; padding-top: 12px;
+  border-top: 1px solid var(--trait);
+}
+.article-date {
+  font-size: 11px; color: var(--gris);
+}
+.article-read {
+  font-size: 12px; color: var(--vert); font-weight: 600;
+  text-decoration: none; cursor: pointer;
+}
+.article-read:hover { text-decoration: underline; }
+
+/* ══ FILTERS ══ */
+.filters {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px;
+}
+.filter-btn {
+  padding: 8px 14px; border-radius: 20px;
+  border: 1.5px solid var(--trait); background: var(--blanc);
+  font-size: 12px; font-weight: 600; color: var(--gris);
+  cursor: pointer; transition: all .15s;
+}
+.filter-btn:hover, .filter-btn.active {
+  border-color: var(--vert); background: var(--vert); color: white;
+}
+
+/* ══ CTA ══ */
+.cta-section {
+  background: var(--vert); color: white;
+  padding: 56px 40px; border-radius: 16px;
+  text-align: center; margin-top: 60px;
+}
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 700; margin-bottom: 10px;
+}
+.cta-sub { font-size: 14px; opacity: .9; margin-bottom: 20px; }
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: white; color: var(--vert);
+  border: none; border-radius: 10px; padding: 12px 24px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 800; cursor: pointer;
+  text-decoration: none;
+  transition: transform .15s;
+}
+.cta-btn:hover { transform: translateY(-2px); }
+
+/* ══ FOOTER ══ */
+footer {
+  background: var(--noir); color: rgba(255,255,255,.5);
+  padding: 60px 20px 40px;
+}
+.footer-inner { max-width: 1000px; margin: 0 auto; }
+.footer-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 40px; margin-bottom: 40px;
+}
+.footer-col h3 {
+  color: white; font-size: 13px; font-weight: 700; margin-bottom: 12px;
+}
+.footer-col a {
+  display: block; font-size: 11px; color: rgba(255,255,255,.5);
+  text-decoration: none; margin-bottom: 8px;
+  transition: color .15s;
+}
+.footer-col a:hover { color: white; }
+.footer-divider {
+  height: 1px; background: rgba(255,255,255,.1);
+  margin: 32px 0;
+}
+.footer-bottom {
+  text-align: center; font-size: 11px;
+}
+.footer-bottom strong { color: var(--vert); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="site_arnaud_home.html">
+      <div class="nav-logo-mark">A</div>
+      Arnaud
+    </a>
+    <div class="nav-menu">
+      <a href="site_arnaud_home.html#docs">Services</a>
+      <a href="site_arnaud_home.html#tours">Projets</a>
+      <a href="blog.html" style="color: var(--vert);">Blog</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="a-propos.html">À propos</a>
+      <a class="nav-cta" href="https://wa.me/2290163581457" target="_blank">💬 Contacter</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">📚 Blog & Actualités</div>
+    <h1>Conseils, astuces et actualités</h1>
+    <p class="hero-desc">Articles pratiques sur la production de documents professionnels, le design graphique, et le tourisme culturel au Bénin.</p>
+  </div>
+</div>
+
+<!-- ARTICLES -->
+<section>
+  <div class="section-inner">
+    <div style="margin-bottom: 32px;">
+      <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; margin-bottom: 6px;">Articles récents</h2>
+      <p style="color: var(--gris);">Découvrez nos derniers articles, conseils et retours d'expérience.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <button class="filter-btn active">Tous</button>
+      <button class="filter-btn">ArnaudPro Docs</button>
+      <button class="filter-btn">Vaudou Heritage</button>
+      <button class="filter-btn">Conseils</button>
+    </div>
+
+    <!-- Articles Grid -->
+    <div class="articles-grid">
+
+      <!-- Article 1 -->
+      <div class="article-card">
+        <div class="article-cover">📝</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-cat">ArnaudPro Docs</span>
+            <span>4 min de lecture</span>
+          </div>
+          <h3 class="article-title">Comment rédiger un rapport d'activité qui impressionne</h3>
+          <p class="article-excerpt">Les secrets d'un rapport professionnel et impactant : structure, clarté, visuels et storytelling pour convaincre vos lecteurs.</p>
+          <div class="article-footer">
+            <span class="article-date">15 Jan 2026</span>
+            <a class="article-read">Lire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 2 -->
+      <div class="article-card">
+        <div class="article-cover">🎨</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-cat">ArnaudPro Docs</span>
+            <span>5 min de lecture</span>
+          </div>
+          <h3 class="article-title">Design graphique qui vend : les règles à connaître</h3>
+          <p class="article-excerpt">Couleurs, typographie, hiérarchie visuelle — comment créer des designs qui attirent l'attention et convertissent les regards en actions.</p>
+          <div class="article-footer">
+            <span class="article-date">12 Jan 2026</span>
+            <a class="article-read">Lire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 3 -->
+      <div class="article-card">
+        <div class="article-cover">🌍</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-cat tour">Vaudou Heritage</span>
+            <span>6 min de lecture</span>
+          </div>
+          <h3 class="article-title">Ouidah : 5 raisons de visiter la capitale du Vodoun</h3>
+          <p class="article-excerpt">Découvrez pourquoi Ouidah est bien plus qu'un site touristique : une ville chargée d'histoire, de spiritualité et de richesse culturelle authentique.</p>
+          <div class="article-footer">
+            <span class="article-date">8 Jan 2026</span>
+            <a class="article-read">Lire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 4 -->
+      <div class="article-card">
+        <div class="article-cover">✉️</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-cat">ArnaudPro Docs</span>
+            <span>3 min de lecture</span>
+          </div>
+          <h3 class="article-title">La lettre de motivation parfaite en 7 étapes</h3>
+          <p class="article-excerpt">Structure, ton, personnalisation — rédiger une lettre de motivation qui vous démarque et donne envie au recruteur de vous rencontrer.</p>
+          <div class="article-footer">
+            <span class="article-date">5 Jan 2026</span>
+            <a class="article-read">Lire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 5 -->
+      <div class="article-card">
+        <div class="article-cover">🏛️</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-cat tour">Vaudou Heritage</span>
+            <span>5 min de lecture</span>
+          </div>
+          <h3 class="article-title">La Route de l'Esclave : histoire et mémoire à Ouidah</h3>
+          <p class="article-excerpt">Comprendre le contexte historique de ce site classé UNESCO, ses enjeux de mémoire et son importance pour la diaspora africaine mondiale.</p>
+          <div class="article-footer">
+            <span class="article-date">1 Jan 2026</span>
+            <a class="article-read">Lire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 6 -->
+      <div class="article-card">
+        <div class="article-cover">🤖</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-cat">ArnaudPro Docs</span>
+            <span>4 min de lecture</span>
+          </div>
+          <h3 class="article-title">L'IA pour rédiger vos documents : avantages et bonnes pratiques</h3>
+          <p class="article-excerpt">Comment utiliser l'intelligence artificielle pour gagner du temps dans la rédaction sans perdre en qualité et authenticité. Éthique et efficacité.</p>
+          <div class="article-footer">
+            <span class="article-date">28 Dec 2025</span>
+            <a class="article-read">Lire →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <h3 class="cta-title">Besoin d'aide pour vos documents ?</h3>
+      <p class="cta-sub">Contactez-moi directement — réponse garantie en moins de 2 heures.</p>
+      <a class="cta-btn" href="https://wa.me/2290163581457" target="_blank">
+        <span>💬</span> Discutons sur WhatsApp
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>ArnaudPro Docs</h3>
+        <a href="site_arnaud_home.html#docs">Services</a>
+        <a href="portfolio_arnaud.html">Portfolio</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="https://wa.me/2290163581457">WhatsApp</a>
+      </div>
+      <div class="footer-col">
+        <h3>Vaudou Heritage Tours</h3>
+        <a href="site_arnaud_home.html#tours">À propos</a>
+        <a href="tarifs.html">Packages</a>
+        <a href="blog.html">Blog</a>
+        <a href="https://wa.me/2290163581457">Réserver</a>
+      </div>
+      <div class="footer-col">
+        <h3>Ressources</h3>
+        <a href="blog.html">Blog</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="site_arnaud_home.html">Accueil</a>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <a href="https://wa.me/2290163581457">WhatsApp</a>
+        <a href="#">Email · Bientôt</a>
+        <a href="#">Ouidah, Bénin</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p><strong>Arnaud AGBOYIHO</strong> © 2026 · ArnaudPro Docs & Vaudou Heritage Tours</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

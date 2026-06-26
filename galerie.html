@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galerie de réalisations — ArnaudPro Docs & Vaudou Heritage Tours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --vert: #1A6B3A; --jaune: #D4920C; --rouge: #B83229;
+  --noir: #0E150B; --gris: #5A574F; --trait: #DDD8CD;
+  --fond: #F8F6F2; --blanc: #FFFFFF;
+  --shadow: 0 4px 24px rgba(0,0,0,.1);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,.16);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--fond); color: var(--noir); font-size: 15px; line-height: 1.65; }
+
+/* NAV */
+nav { position: sticky; top: 0; z-index: 999; background: rgba(255,255,255,.92); border-bottom: 1px solid var(--trait); backdrop-filter: blur(8px); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.nav-logo { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; color: var(--noir); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.nav-logo-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--vert); display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 14px; }
+.nav-menu { display: flex; gap: 24px; align-items: center; }
+.nav-menu a { font-size: 13px; font-weight: 500; color: var(--gris); text-decoration: none; transition: color .15s; }
+.nav-menu a:hover { color: var(--vert); }
+.nav-cta { background: #25D366; color: white; border: none; border-radius: 8px; padding: 8px 16px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif; }
+@media(max-width: 640px) { .nav-menu { display: none; } }
+
+/* HERO */
+.hero { padding: 60px 20px 40px; background: linear-gradient(135deg, var(--fond) 0%, #F0EDE4 100%); text-align: center; }
+.hero-label { display: inline-block; background: rgba(26,107,58,.1); color: var(--vert); padding: 6px 14px; border-radius: 20px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; }
+.hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 6vw, 48px); font-weight: 700; line-height: 1.15; margin-bottom: 12px; }
+.hero-desc { font-size: 15px; color: var(--gris); line-height: 1.8; max-width: 600px; margin: 0 auto; }
+
+/* FILTERS */
+section { padding: 50px 20px; border-bottom: 1px solid var(--trait); }
+.section-inner { max-width: 1000px; margin: 0 auto; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+.filter-btn { padding: 8px 18px; border-radius: 20px; border: 1.5px solid var(--trait); background: var(--blanc); font-size: 12px; font-weight: 600; color: var(--gris); cursor: pointer; transition: all .15s; }
+.filter-btn:hover, .filter-btn.active { border-color: var(--vert); background: var(--vert); color: white; }
+
+/* GALLERY GRID */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.gallery-card { background: var(--blanc); border: 1px solid var(--trait); border-radius: 12px; overflow: hidden; transition: box-shadow .2s, transform .2s; cursor: pointer; }
+.gallery-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+
+.gallery-thumb {
+  height: 180px; display: flex; align-items: center; justify-content: center;
+  font-size: 56px; position: relative; overflow: hidden;
+}
+.gallery-thumb.docs { background: linear-gradient(135deg, #E8F5EE, #D4EDDA); }
+.gallery-thumb.tours { background: linear-gradient(135deg, #FDECEA, #F9D0CC); }
+.gallery-thumb.design { background: linear-gradient(135deg, #FEF5E0, #FDECC0); }
+.gallery-thumb.other { background: linear-gradient(135deg, #EEF0F8, #DDE1F5); }
+
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.6); color: white;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; opacity: 0; transition: opacity .2s;
+}
+.gallery-card:hover .gallery-overlay { opacity: 1; }
+.overlay-btn { background: white; color: var(--noir); border: none; border-radius: 8px; padding: 8px 16px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+.gallery-info { padding: 16px; }
+.gallery-cat { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--vert); margin-bottom: 6px; }
+.gallery-cat.tours { color: var(--rouge); }
+.gallery-cat.design { color: var(--jaune); }
+.gallery-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; color: var(--noir); margin-bottom: 6px; }
+.gallery-desc { font-size: 12px; color: var(--gris); line-height: 1.6; }
+.gallery-meta { display: flex; gap: 10px; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--trait); font-size: 11px; color: var(--gris); }
+.gallery-tag { background: rgba(26,107,58,.08); color: var(--vert); padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+.gallery-tag.tours { background: rgba(184,50,41,.08); color: var(--rouge); }
+.gallery-tag.design { background: rgba(212,146,12,.1); color: var(--jaune); }
+
+/* STATS */
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 40px; }
+.stat { background: var(--blanc); border: 1px solid var(--trait); border-radius: 12px; padding: 20px; text-align: center; }
+.stat-n { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; color: var(--vert); line-height: 1; }
+.stat-l { font-size: 11px; color: var(--gris); margin-top: 6px; }
+
+/* MODAL */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.show { display: flex; }
+.modal { background: var(--blanc); border-radius: 16px; max-width: 560px; width: 100%; overflow: hidden; animation: fadeUp .25s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.modal-img { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 80px; }
+.modal-body { padding: 24px; }
+.modal-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+.modal-desc { font-size: 14px; color: var(--gris); line-height: 1.7; margin-bottom: 16px; }
+.modal-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.modal-tag { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; background: rgba(26,107,58,.1); color: var(--vert); }
+.modal-ctas { display: flex; gap: 10px; }
+.modal-wa { background: #25D366; color: white; border: none; border-radius: 8px; padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; flex: 1; text-decoration: none; text-align: center; }
+.modal-close { background: var(--fond); color: var(--gris); border: 1px solid var(--trait); border-radius: 8px; padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+/* CTA */
+.cta-block { background: var(--vert); color: white; padding: 48px 32px; border-radius: 12px; text-align: center; margin-top: 40px; }
+.cta-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+.cta-sub { font-size: 14px; opacity: .9; margin-bottom: 20px; }
+.cta-btn { display: inline-flex; align-items: center; gap: 8px; background: white; color: var(--vert); border: none; border-radius: 10px; padding: 12px 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none; }
+
+/* FOOTER */
+footer { background: var(--noir); color: rgba(255,255,255,.5); padding: 60px 20px 40px; }
+.footer-inner { max-width: 1000px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px; margin-bottom: 40px; }
+.footer-col h3 { color: white; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.footer-col a { display: block; font-size: 11px; color: rgba(255,255,255,.5); text-decoration: none; margin-bottom: 8px; }
+.footer-col a:hover { color: white; }
+.footer-divider { height: 1px; background: rgba(255,255,255,.1); margin: 32px 0; }
+.footer-bottom { text-align: center; font-size: 11px; }
+.footer-bottom strong { color: var(--vert); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="site_arnaud_home.html">
+      <div class="nav-logo-mark">A</div>
+      Arnaud
+    </a>
+    <div class="nav-menu">
+      <a href="site_arnaud_home.html#docs">Services</a>
+      <a href="site_arnaud_home.html#tours">Projets</a>
+      <a href="blog.html">Blog</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="galerie.html" style="color:var(--vert)">Galerie</a>
+      <a href="a-propos.html">À propos</a>
+      <a class="nav-cta" href="https://wa.me/2290163581457" target="_blank">💬 Contacter</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-label">🖼️ Portfolio</div>
+    <h1>Nos réalisations</h1>
+    <p class="hero-desc">Documents produits, designs créés, expériences organisées — un aperçu concret de notre travail.</p>
+  </div>
+</div>
+
+<!-- GALERIE -->
+<section>
+  <div class="section-inner">
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n">100+</div><div class="stat-l">Documents produits</div></div>
+      <div class="stat"><div class="stat-n">40+</div><div class="stat-l">Designs réalisés</div></div>
+      <div class="stat"><div class="stat-n">25+</div><div class="stat-l">Clients satisfaits</div></div>
+      <div class="stat"><div class="stat-n">3</div><div class="stat-l">Tours organisés</div></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterGallery('all', this)">Tout voir</button>
+      <button class="filter-btn" onclick="filterGallery('docs', this)">📄 Documents</button>
+      <button class="filter-btn" onclick="filterGallery('design', this)">🎨 Design graphique</button>
+      <button class="filter-btn" onclick="filterGallery('scolaire', this)">📚 Scolaire</button>
+      <button class="filter-btn" onclick="filterGallery('ong', this)">🏛️ ONG / PME</button>
+      <button class="filter-btn" onclick="filterGallery('tours', this)">🌍 Tours</button>
+    </div>
+
+    <!-- Gallery -->
+    <div class="gallery-grid" id="gallery">
+
+      <div class="gallery-card" data-cat="docs" onclick="openModal('Rapport d\'activité annuel','docs','📋','Rapport complet pour une ONG locale couvrant les activités 2025 : bilan financier, résumé des actions, statistiques bénéficiaires et perspectives. 15 pages avec tableaux et photos.','ONG & PME,Rapport,15 pages','Commander un rapport')">
+        <div class="gallery-thumb docs">📋<div class="gallery-overlay"><div class="overlay-btn">Voir détails</div></div></div>
+        <div class="gallery-info">
+          <div class="gallery-cat">Documents</div>
+          <div class="gallery-title">Rapport d'activité annuel ONG</div>
+          <div class="gallery-desc">Bilan complet 15 pages pour une structure locale. Tableaux, photos, statistiques.</div>
+          <div class="gallery-meta"><span class="gallery-tag">Documents</span><span>15 pages · Word</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-cat="scolaire" onclick="openModal('Rapport pédagogique EPP La Persévérance','scolaire','📊','Rapport de fin d\'année scolaire 2025–2026 de l\'École Primaire Privée La Persévérance. Bilan des promotions par classe, statistiques de réussite CEP, incidents et perspectives pédagogiques.','École,CEP,Bilan annuel','Commander un rapport scolaire')">
+        <div class="gallery-thumb docs">📊<div class="gallery-overlay"><div class="overlay-btn">Voir détails</div></div></div>
+        <div class="gallery-info">
+          <div class="gallery-cat">Scolaire</div>
+          <div class="gallery-title">Rapport scolaire EPP 2025–2026</div>
+          <div class="gallery-desc">Bilan pédagogique annuel avec statistiques de promotion, CEP et résultats par classe.</div>
+          <div class="gallery-meta"><span class="gallery-tag">Scolaire</span><span>12 pages · Word</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-cat="design" onclick="openModal('Affiche événement communautaire','design','🎨','Affiche A3 pour une journée communautaire organisée par l\'ONG ALAFIA. Design coloré aux couleurs du Bénin, textes bilingues français/fon, avec logos des partenaires.','Design,Affiche,A3','Commander un design')">
+        <div class="gallery-thumb design">🎨<div class="gallery-overlay"><div class="overlay-btn">Voir détails</div></div></div>
+        <div class="gallery-info">
+          <div class="gallery-cat design">Design graphique</div>
+          <div class="gallery-title">Affiche événement communautaire</div>
+          <div class="gallery-desc">Affiche A3 bilingue pour journée culturelle. Design moderne aux couleurs du Bénin.</div>
+          <div class="gallery-meta"><span class="gallery-tag design">Design</span><span>Format A3 · HD</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-cat="ong" onclick="openModal('Procès-verbal Assemblée Générale','ong','📝','Procès-verbal officiel de l\'Assemblée Générale Ordinaire de l\'ONG ALAFIA GBÈNIFA DÒ GBELIDJI. Ordre du jour, présences, résolutions adoptées, signatures des membres du bureau.','ONG,PV,Officiel','Commander un PV')">
+        <div class="gallery-thumb docs">📝<div class="gallery-overlay"><div class="overlay-btn">Voir détails</div></div></div>
+        <div class="gallery-info">
+          <div class="gallery-cat">ONG / PME</div>
+          <div class="gallery-title">Procès-verbal Assemblée Générale</div>
+          <div class="gallery-desc">PV officiel AGO avec ordre du jour, résolutions et signatures. Format légal conforme.</div>
+          <div class="gallery-meta"><span class="gallery-tag">ONG</span><span>8 pages · Word</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-cat="tours" onclick="openModal('Programme Découverte Ouidah','tours','🌍','Programme détaillé d\'une journée d\'immersion culturelle à Ouidah pour un groupe de 8 personnes de la diaspora américaine. Itinéraire Route de l\'Esclave, déjeuner traditionnel, visite temples vodoun.','Tourisme,Diaspora,1 jour','Réserver un tour')">
+        <div class="gallery-thumb tours">🌍<div class="gallery-overlay"><div class="overlay-btn">Voir détails</div></div></div>
+        <div class="gallery-info">
+          <div class="gallery-cat tours">Vaudou Heritage Tours</div>
+          <div class="gallery-title">Programme Découverte Ouidah</div>
+          <div class="gallery-desc">Itinéraire 1 journée pour groupe diaspora américaine. Route de l'Esclave, temples, gastronomie.</div>
+          <div class="gallery-meta"><span class="gallery-tag tours">Tours</span><span>1 journée · 8 pers.</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-cat="docs" onclick="openModal('Lettre de motivation réussie','docs','✉️','Lettre de motivation pour un poste de Caissier Guichetier à la microfinance PEBCo BETHESDA. Structurée en 4 paragraphes, ton professionnel, résultats obtenus : candidature retenue.','Lettre,Emploi,Résultat','Commander une lettre')">
+        <div class="gallery-thumb docs">✉️<div class="gallery-overlay"><div class="overlay-btn">Voir détails</div></div></div>
+        <div class="gallery-info">
+          <div class="gallery-cat">Documents</div>
+          <div class="gallery-title">Lettre de motivation — Microfinance</div>
+          <div class="gallery-desc">Lettre structurée pour PEBCo BETHESDA. Candidature retenue pour entretien.</div>
+          <div class="gallery-meta"><span class="gallery-tag">Documents</span><span>1 page · Word</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-cat="design" onclick="openModal('Flyer formation scolaire','design','📚','Flyer de communication pour une séance de formation des parents d\'élèves à l\'éducation civique. Format A5 recto-verso, design sobre et lisible, adapté à la duplication locale.','Design,Formation,A5','Commander un flyer')">
+        <div class="gallery-thumb design">📚<div class="gallery-overlay"><div class="overlay-btn">Voir détails</div></div></div>
+        <div class="gallery-info">
+          <div class="gallery-cat design">Design graphique</div>
+          <div class="gallery-title">Flyer formation parents d'élèves</div>
+          <div class="gallery-desc">Flyer A5 recto-verso pour formation éducation civique. Sobre, lisible, imprimable.</div>
+          <div class="gallery-meta"><span class="gallery-tag design">Design</span><span>Format A5 · Imprimable</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-cat="ong" onclick="openModal('Business Plan — Vaudou Heritage Tours','ong','📈','Plan d\'affaires complet pour le lancement de Vaudou Heritage Tours : étude de marché, 3 packages tarifés, projections financières sur 12 mois, roadmap de déploiement. 20 pages.','Business Plan,Tourisme,20 pages','Commander un business plan')">
+        <div class="gallery-thumb docs">📈<div class="gallery-overlay"><div class="overlay-btn">Voir détails</div></div></div>
+        <div class="gallery-info">
+          <div class="gallery-cat">ONG / PME</div>
+          <div class="gallery-title">Business Plan Vaudou Heritage Tours</div>
+          <div class="gallery-desc">Plan d'affaires 20 pages : marché, packages, finances, roadmap 12 mois.</div>
+          <div class="gallery-meta"><span class="gallery-tag">PME</span><span>20 pages · Word/PDF</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-cat="tours" onclick="openModal('Brochure Package Royale Dahomey','tours','👑','Brochure premium 4 pages pour le package signature de Vaudou Heritage Tours. Présentation du séjour 5 jours, programme détaillé, tarifs, conditions de réservation.','Brochure,Premium,5 jours','Réserver ce package')">
+        <div class="gallery-thumb tours">👑<div class="gallery-overlay"><div class="overlay-btn">Voir détails</div></div></div>
+        <div class="gallery-info">
+          <div class="gallery-cat tours">Vaudou Heritage Tours</div>
+          <div class="gallery-title">Brochure Package Royale Dahomey</div>
+          <div class="gallery-desc">Brochure premium 4 pages. Séjour 5j avec audience royale et cérémonie vodoun privée.</div>
+          <div class="gallery-meta"><span class="gallery-tag tours">Tours</span><span>4 pages · PDF</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-block">
+      <h3 class="cta-title">Votre projet mérite la même qualité</h3>
+      <p class="cta-sub">Décrivez votre besoin sur WhatsApp et recevez votre livrable sous 24h.</p>
+      <a class="cta-btn" href="https://wa.me/2290163581457" target="_blank"><span>💬</span> Me contacter</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-img" id="modal-img"></div>
+    <div class="modal-body">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-desc" id="modal-desc"></div>
+      <div class="modal-tags" id="modal-tags"></div>
+      <div class="modal-ctas">
+        <a class="modal-wa" id="modal-wa" href="#" target="_blank">💬 Commander sur WhatsApp</a>
+        <button class="modal-close" onclick="closeModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>ArnaudPro Docs</h3>
+        <a href="site_arnaud_home.html#docs">Services</a>
+        <a href="portfolio_arnaud.html">Portfolio</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="https://wa.me/2290163581457">Commander</a>
+      </div>
+      <div class="footer-col">
+        <h3>Vaudou Heritage Tours</h3>
+        <a href="site_arnaud_home.html#tours">À propos</a>
+        <a href="tarifs.html#tours">Packages</a>
+        <a href="https://wa.me/2290163581457">Réserver</a>
+      </div>
+      <div class="footer-col">
+        <h3>Navigation</h3>
+        <a href="site_arnaud_home.html">Accueil</a>
+        <a href="blog.html">Blog</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <a href="https://wa.me/2290163581457">WhatsApp +229 01 63 58 14 57</a>
+        <a href="#">Ouidah, Bénin</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom"><p><strong>Arnaud AGBOYIHO</strong> © 2026</p></div>
+  </div>
+</footer>
+
+<script>
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-card').forEach(card => {
+    const c = card.dataset.cat;
+    card.style.display = (cat === 'all' || c === cat) ? '' : 'none';
+  });
+}
+
+const bgMap = { docs:'linear-gradient(135deg,#E8F5EE,#D4EDDA)', scolaire:'linear-gradient(135deg,#E8F5EE,#D4EDDA)', ong:'linear-gradient(135deg,#E8F5EE,#D4EDDA)', design:'linear-gradient(135deg,#FEF5E0,#FDECC0)', tours:'linear-gradient(135deg,#FDECEA,#F9D0CC)' };
+
+function openModal(title, cat, icon, desc, tags, action) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = desc;
+  document.getElementById('modal-img').innerHTML = icon;
+  document.getElementById('modal-img').style.background = bgMap[cat] || bgMap['docs'];
+  const tagsEl = document.getElementById('modal-tags');
+  tagsEl.innerHTML = '';
+  tags.split(',').forEach(t => { const s = document.createElement('span'); s.className = 'modal-tag'; s.textContent = t.trim(); tagsEl.appendChild(s); });
+  const msg = `Bonjour Arnaud, j'ai vu votre réalisation "${title}" dans la galerie. Je souhaite commander un travail similaire.`;
+  document.getElementById('modal-wa').href = `https://wa.me/2290163581457?text=${encodeURIComponent(msg)}`;
+  document.getElementById('modal-wa').textContent = `💬 ${action}`;
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+
+</body>
+</html>
